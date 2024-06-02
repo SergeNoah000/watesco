@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "612116860790",
+    "project_id": "projet-87075",
+    "storage_bucket": "projet-87075.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:612116860790:android:842ccdcdb5f994be58f457",
+        "android_client_info": {
+          "package_name": "com.appli.first"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBt1-lihHVCU89y82i1UBrpqAao25bw5a8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:612116860790:android:af4ec6d40b6c673a58f457",
+        "android_client_info": {
+          "package_name": "com.gestion.application"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBt1-lihHVCU89y82i1UBrpqAao25bw5a8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,55 @@
+import 'package:application/auth/model/collecte_model.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+
+
+class CollectRepository extends GetxController {
+  static CollectRepository get instance => Get.find();
+
+  final _db = FirebaseFirestore.instance;
+
+
+  createCollect(CollectModel dirt) async{
+    await _db.collection("Collect").add(dirt.toJson()).whenComplete(
+          () => Get.snackbar("Success", "Votre precollecter à étè enregistre",
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.green.withOpacity(0.1),
+          colorText: Colors.green),
+    )
+        .catchError((error, stackTrace) {
+      Get.snackbar("Erreur", "Recommencer",
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.redAccent.withOpacity(0.1),
+          colorText: Colors.red);
+      print(error.toString());
+    });
+
+  }
+
+  Future<List<CollectModel>> allDirt() async {
+    final snapshot = await _db.collection("Collect").get();
+    final userData = snapshot.docs.map((e) => CollectModel.fromSnapshot(e)).toList();
+    return userData;
+  }
+
+  Future<void> acceptDemand(CollectModel model) async {
+    await _db.collection("Collect").doc(model.id).update({"Validation": true});
+  }
+
+  // Fetch user details by email
+  Future<List<CollectModel?>> getDirtDetails(String email) async {
+    final snapshot = await _db
+        .collection("Collect")
+        .where("Email", isEqualTo: email)
+        .get();
+    if (snapshot.docs.isNotEmpty) {
+      final userData = snapshot.docs.map((e) => CollectModel.fromSnapshot(e)).toList();
+      return userData;
+    } else {
+      return [];
+    }
+  }
+
+}
