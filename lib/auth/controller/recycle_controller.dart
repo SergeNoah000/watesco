@@ -47,13 +47,16 @@ class RecycleController extends GetxController {
   }
 
   // Ajoute une catégorie avec les détails spécifiés
-  void addCategory(String categoryName, double pricePerKilo, double kilos) {
+  void addCategory(String categoryName, double kilos) {
+    double pricePerKilo = 50 * kilos;
     categories.add({
       'categoryName': categoryName,
       'pricePerKilo': pricePerKilo,
       'kilos': kilos,
+      'isValidated': false,
     });
   }
+
 
   // Calcule le prix total en fonction des catégories sélectionnées
   double getTotalIncome() {
@@ -72,4 +75,6 @@ class RecycleController extends GetxController {
     // Redirection
     Get.to(() => const RecyclagePage());
   }
+
+
 }

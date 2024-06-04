@@ -1,6 +1,7 @@
 import 'package:application/auth/controller/collecte_controller.dart';
 import 'package:application/auth/controller/recycle_controller.dart';
 import 'package:application/main.dart';
+import 'package:application/pages/admin/collect_statistique.dart';
 import 'package:application/pages/bonus_page.dart';
 import 'package:application/pages/categories/glass.dart';
 import 'package:application/pages/categories/metal.dart';
@@ -55,7 +56,7 @@ class MyApp extends StatelessWidget {
       defaultTransition: Transition.leftToRightWithFade,
       transitionDuration: const Duration(milliseconds: 500),
       home: const SplashScreen(),
-      //home: const BarCollector(),
+      //home: const WasteStatsPage(),
       routes: {
         '/collecte': (context) => const CollectePage(),
         '/recyclage': (context) => const RecyclagePage(),

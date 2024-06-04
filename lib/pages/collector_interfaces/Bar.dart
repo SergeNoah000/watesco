@@ -1,5 +1,5 @@
 import 'package:application/pages/collector_interfaces/dashboard_collector.dart';
-import 'package:application/pages/collector_interfaces/notification_controller.dart';
+import 'package:application/pages/collector_interfaces/notification_collector.dart';
 import 'package:application/pages/map_page.dart';
 import 'package:application/pages/profile.dart';
 import 'package:flutter/cupertino.dart';

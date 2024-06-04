@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:application/auth/model/user_model.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
 import '../auth/controller/signup_controller.dart';
 
 class Inscription extends StatefulWidget {
@@ -186,19 +187,8 @@ class _InscriptionState extends State<Inscription> {
                               borderRadius: BorderRadius.circular(8),
                               color: Colors.grey.shade100,
                             ),
-                            child: TextFormField(
-                              controller : controller.phone,
-                              validator: (value) {
-                                if(value!.isEmpty){
-                                  return "Entrez votre numero de telephone";
-                                }
-                                final phoneRegExp = RegExp(r'^\d{9}$');
-
-                                if(!phoneRegExp.hasMatch(value)){
-                                  return'Numero de telephone invalid';
-                                }
-                                return null;
-                              },
+                            child: IntlPhoneField(
+                            controller : controller.phone,
                               decoration: const InputDecoration(
                                 //icon: Icon(Icons.person),
                                 prefixIcon: Icon(Icons.phone),

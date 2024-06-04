@@ -7,6 +7,7 @@ import 'package:application/repository/collect_repository/collecte_repository.da
 import 'package:application/repository/user_repository/user_repository.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 class CollectController extends GetxController {
   static CollectController get instance => Get.find();
@@ -79,5 +80,44 @@ class CollectController extends GetxController {
     await collectRepo.createCollect(dirt);
     // Redirection
     Get.to(() => const CollectePage());
+  }
+
+  // pour pouvoir reccupere les données et les afficher
+  Future<Map<String, Map<String, double>>> getAggregatedWasteData() async {
+    List<CollectModel> collects = await collectRepo.fetchAcceptedCollects();
+
+    Map<String, Map<String, double>> aggregatedData = {};
+
+    for (var collect in collects) {
+      if (collect.date != null) {
+        DateTime date = DateFormat('yyyy-MM-dd').parse(collect.date!);
+        String monthYear = DateFormat('MMM yyyy').format(date); // Group by month and year
+
+        if (!aggregatedData.containsKey(monthYear)) {
+          aggregatedData[monthYear] = {
+            'Plastic': 0.0,
+            'Glass': 0.0,
+            'Metal': 0.0,
+            'Organic': 0.0,
+            'Paper': 0.0,
+          };
+        }
+
+        // Ensure all values are non-null and of type double
+        aggregatedData[monthYear]!['Plastic'] =
+            (aggregatedData[monthYear]!['Plastic'] ?? 0.0) + (collect.plastic ?? 0.0);
+        aggregatedData[monthYear]!['Glass'] =
+            (aggregatedData[monthYear]!['Glass'] ?? 0.0) + (collect.glass ?? 0.0);
+        aggregatedData[monthYear]!['Metal'] =
+            (aggregatedData[monthYear]!['Metal'] ?? 0.0) + (collect.metal ?? 0.0);
+        aggregatedData[monthYear]!['Organic'] =
+            (aggregatedData[monthYear]!['Organic'] ?? 0.0) + (collect.organic ?? 0.0);
+        aggregatedData[monthYear]!['Paper'] =
+            (aggregatedData[monthYear]!['Paper'] ?? 0.0) + (collect.paper ?? 0.0);
+      }
+    }
+
+    print("Aggregated Data: $aggregatedData");
+    return aggregatedData;
   }
 }

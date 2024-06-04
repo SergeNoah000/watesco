@@ -25,7 +25,7 @@ class RecycleRepository {
 
   Future<List<Map<String, dynamic>>> getCategories() async {
     try {
-      final QuerySnapshot<Map<String, dynamic>> snapshot = await _db.collection('categories').get();
+      final QuerySnapshot<Map<String, dynamic>> snapshot = await _db.collection('Recyclage').get();
       final List<Map<String, dynamic>> categories = snapshot.docs
           .map((doc) => doc.data())
           .toList();
@@ -61,4 +61,29 @@ class RecycleRepository {
       return [];
     }
   }
+
+  Future<void> updateRecycle(RecycleModel recycle) async {
+    await _db.collection("Recyclage").doc(recycle.id).update({"isValidated": true});
+  }
+
+  Future<List<Map<String, dynamic>>> getUserRecycleCategories(String userEmail) async {
+    try {
+      final QuerySnapshot<Map<String, dynamic>> snapshot = await _db
+          .collection('Recyclage')
+          .where("Email", isEqualTo: userEmail)
+          .get();
+      final List<Map<String, dynamic>> categories = snapshot.docs
+          .map((doc) => doc.data())
+          .map((data) => data['Categories'])
+          .expand((categories) => categories)
+          .toList()
+          .cast<Map<String, dynamic>>(); // Cast de la liste à List<Map<String, dynamic>>
+      return categories;
+    } catch (e) {
+      throw Exception("Erreur lors de la récupération des catégories: $e");
+    }
+  }
+
+
+
 }

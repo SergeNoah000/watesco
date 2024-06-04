@@ -28,11 +28,22 @@ class CollectRepository extends GetxController {
 
   }
 
-  Future<List<CollectModel>> allDirt() async {
-    final snapshot = await _db.collection("Collect").get();
+  Future<List<CollectModel>> allDirt({required String address}) async {
+    final snapshot = await _db.collection("Collect").where("Address", isEqualTo: address).get();
     final userData = snapshot.docs.map((e) => CollectModel.fromSnapshot(e)).toList();
     return userData;
   }
+
+  // Future<List<CollectModel>> allDirt(String address) async {
+  //   final snapshot = await _db.collection("Collect").where("Address", isEqualTo: address).get();
+  //   if (snapshot.docs.isNotEmpty) {
+  //     final userData = snapshot.docs.map((e) => CollectModel.fromSnapshot(e))
+  //         .toList();
+  //     return userData;
+  //   }else {
+  //     return [];
+  //   }
+  // }
 
   Future<void> acceptDemand(CollectModel model) async {
     await _db.collection("Collect").doc(model.id).update({"Validation": true});
@@ -52,4 +63,15 @@ class CollectRepository extends GetxController {
     }
   }
 
+  //collecte des informations des déchet collecter
+  Future<List<CollectModel>> fetchAcceptedCollects() async {
+    try {
+      final snapshot = await _db.collection("Collect").where("Validation", isEqualTo: true).get();
+      print("Fetched ${snapshot.docs.length} accepted collects");
+      return snapshot.docs.map((doc) => CollectModel.fromSnapshot(doc)).toList();
+    } catch (e) {
+      print('Error fetching accepted collects: $e');
+      return [];
+    }
+  }
 }

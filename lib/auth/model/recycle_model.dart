@@ -9,8 +9,6 @@ class RecycleModel {
   String? phone;
   final String date;
   final String time;
-  bool? isAccepted;
-
 
   RecycleModel({
     this.id,
@@ -21,10 +19,8 @@ class RecycleModel {
     required this.emails,
     required this.phone,
     required this.totalIncome,
-    required this.isAccepted,
   });
 
-  // Convertir l'objet RecycleModel en une map JSON pour l'enregistrement dans Firestore
   Map<String, dynamic> toJson() {
     return {
       "Date": date,
@@ -34,21 +30,19 @@ class RecycleModel {
       "Numero de Telephone": phone,
       "Categories": categories,
       "Prix Total": totalIncome,
-      "Validation": isAccepted,
     };
   }
 
-  // Mapper l'utilisateur récupéré de Firestore en RecycleModel
   factory RecycleModel.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> document) {
     final data = document.data()!;
 
-    // Vérifiez que 'Categories' est une liste et que chaque élément de la liste est un Map
     List<Map<String, dynamic>> categoriesList = [];
     if (data['Categories'] is List) {
       categoriesList = (data['Categories'] as List).map((item) {
         var categoryMap = Map<String, dynamic>.from(item);
         categoryMap['kilos'] = (categoryMap['kilos'] as num?)?.toDouble() ?? 0.0;
         categoryMap['pricePerKilo'] = (categoryMap['pricePerKilo'] as num?)?.toDouble() ?? 0.0;
+        categoryMap['isValidated'] = item['isValidated'] ?? false;
         return categoryMap;
       }).toList();
     }
@@ -62,7 +56,6 @@ class RecycleModel {
       date: data['Date'] ?? '',
       time: data['Heure'] ?? '',
       emails: data['Email'] ?? '',
-      isAccepted: data['Validation'] ?? false,
     );
   }
 }

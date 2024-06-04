@@ -1,3 +1,4 @@
+import 'package:application/pages/admin/collect_statistique.dart';
 import 'package:application/pages/dashboard.dart';
 import 'package:application/pages/map_page.dart';
 import 'package:application/pages/notification.dart';
@@ -70,7 +71,7 @@ class NavigationController extends GetxController {
   final screens = [
     const Dashboard(), // Example for Dashboard page
     const NotificationPage(), // Example for Notification page
-    const MapPage(), // Example for Location page
+    const WasteStatsPage(), // Example for Location page
     const Profile(),
   ];
 }

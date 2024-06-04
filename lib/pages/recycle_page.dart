@@ -22,7 +22,8 @@ class RecyclagePage extends StatefulWidget {
 }
 
 class _RecyclagePageState extends State<RecyclagePage> {
-  List<CategoryInfo> selectedCategories = []; // Liste pour stocker les catégories sélectionnées
+  List<CategoryInfo> selectedCategories = [
+  ]; // Liste pour stocker les catégories sélectionnées
   double totalIncome = 0; // Prix total de toutes les catégories sélectionnées
   CategoryInfo? currentCategory; // Catégorie actuellement sélectionnée pour la modification
 
@@ -56,7 +57,10 @@ class _RecyclagePageState extends State<RecyclagePage> {
             children: [
               Container(
                 padding: const EdgeInsets.all(16.0),
-                width: MediaQuery.of(context).size.width,
+                width: MediaQuery
+                    .of(context)
+                    .size
+                    .width,
                 color: Colors.greenAccent,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,14 +71,6 @@ class _RecyclagePageState extends State<RecyclagePage> {
                       children: [
                         Text(
                           'Kilo',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                        Text(
-                          'Prix',
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -96,13 +92,6 @@ class _RecyclagePageState extends State<RecyclagePage> {
                                   color: Colors.white,
                                 ),
                               ),
-                              Text(
-                                '+ ${(category.pricePerKilo * category.kilos).toStringAsFixed(2)} Fcfa',
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.white,
-                                ),
-                              ),
                             ],
                           ),
                           Text(
@@ -114,15 +103,6 @@ class _RecyclagePageState extends State<RecyclagePage> {
                           ),
                         ],
                       ),
-                    const SizedBox(height: 10),
-                    Text(
-                      'Prix Total: ${totalIncome.toStringAsFixed(2)} Fcfa',
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -165,15 +145,15 @@ class _RecyclagePageState extends State<RecyclagePage> {
                   shrinkWrap: true,
                   children: [
                     _buildCategoryButton(
-                        'Plastique', 'lib/assets/plastique.png', Colors.blue, 3.125),
+                        'Plastique', 'lib/assets/plastique.png', Colors.blue),
                     _buildCategoryButton(
-                        'Verre', 'lib/assets/verre.png', Colors.green, 2.75),
+                        'Verre', 'lib/assets/verre.png', Colors.green),
                     _buildCategoryButton(
-                        'Organique', 'lib/assets/organic.png', Colors.red, 4.50),
+                        'Organique', 'lib/assets/organic.png', Colors.red),
                     _buildCategoryButton(
-                        'Metal', 'lib/assets/metal.png', Colors.grey, 5.20),
+                        'Metal', 'lib/assets/metal.png', Colors.grey),
                     _buildCategoryButton(
-                        'Papier', 'lib/assets/paper.jpeg', Colors.brown, 1.80),
+                        'Papier', 'lib/assets/paper.jpeg', Colors.brown),
                   ],
                 ),
               ),
@@ -188,7 +168,8 @@ class _RecyclagePageState extends State<RecyclagePage> {
                     fontSize: 16,
                     color: Colors.black,
                   ),
-                  prefixIcon: const Icon(Icons.calendar_month_outlined, color: Colors.greenAccent),
+                  prefixIcon: const Icon(
+                      Icons.calendar_month_outlined, color: Colors.greenAccent),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
                     borderSide: const BorderSide(color: Colors.greenAccent),
@@ -207,7 +188,8 @@ class _RecyclagePageState extends State<RecyclagePage> {
                   );
 
                   if (datetime != null) {
-                    String formattedDate = DateFormat('yyyy-MM-dd').format(datetime);
+                    String formattedDate = DateFormat('yyyy-MM-dd').format(
+                        datetime);
                     controller.date.text = formattedDate;
                   }
                 },
@@ -224,7 +206,8 @@ class _RecyclagePageState extends State<RecyclagePage> {
                     fontSize: 16,
                     color: Colors.black,
                   ),
-                  prefixIcon: const Icon(Icons.access_time_outlined, color: Colors.greenAccent),
+                  prefixIcon: const Icon(
+                      Icons.access_time_outlined, color: Colors.greenAccent),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
                     borderSide: const BorderSide(color: Colors.greenAccent),
@@ -249,7 +232,10 @@ class _RecyclagePageState extends State<RecyclagePage> {
                 padding: const EdgeInsets.all(16.0),
                 child: Container(
                   height: 55,
-                  width: MediaQuery.of(context).size.width * .9,
+                  width: MediaQuery
+                      .of(context)
+                      .size
+                      .width * .9,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     color: Colors.greenAccent,
@@ -259,7 +245,7 @@ class _RecyclagePageState extends State<RecyclagePage> {
                       // Ajout des catégories sélectionnées au contrôleur avant la création
                       for (var category in selectedCategories) {
                         controller.addCategory(
-                            category.categoryName, category.pricePerKilo, category.kilos);
+                            category.categoryName, category.kilos);
                       }
                       final dirt = RecycleModel(
                         date: controller.date.text.trim(),
@@ -269,7 +255,7 @@ class _RecyclagePageState extends State<RecyclagePage> {
                         phone: controller.phone,
                         categories: controller.categories,
                         totalIncome: controller.getTotalIncome(),
-                        isAccepted: false,
+                        //isAccepted: false,
                       );
                       controller.createRecycle(dirt);
                     },
@@ -288,13 +274,13 @@ class _RecyclagePageState extends State<RecyclagePage> {
     );
   }
 
-  Widget _buildCategoryButton(String title, String imagePath, Color color, double pricePerKilo) {
+  Widget _buildCategoryButton(String title, String imagePath, Color color) {
     return TextButton(
       onPressed: () {
         setState(() {
           var existingCategory = selectedCategories.firstWhere(
                 (category) => category.categoryName == title,
-            orElse: () => CategoryInfo(title, 50, 0),
+            orElse: () => CategoryInfo(title, 0, 0),
           );
 
           if (!selectedCategories.contains(existingCategory)) {
@@ -305,14 +291,14 @@ class _RecyclagePageState extends State<RecyclagePage> {
         });
       },
       style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.all<Color>(Colors.white), // Couleur de fond blanche
+        backgroundColor: MaterialStateProperty.all<Color>(Colors.white),
         foregroundColor: MaterialStateProperty.all<Color>(Colors.black),
-        shadowColor: MaterialStateProperty.all<Color>(Colors.black.withOpacity(0.3)), // Couleur du texte noire
+        shadowColor: MaterialStateProperty.all<Color>(
+            Colors.black.withOpacity(0.3)),
         elevation: MaterialStateProperty.all<double>(2),
         shape: MaterialStateProperty.all<OutlinedBorder>(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
-            // side: const BorderSide(color: Colors.black), // Contour noir
           ),
         ),
       ),
@@ -327,9 +313,10 @@ class _RecyclagePageState extends State<RecyclagePage> {
           Text(
             title,
             style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: Colors.black), // Texte en noir
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
           ),
         ],
       ),

@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:application/auth/controller/collecte_controller.dart';
 import 'package:application/pages/login_page.dart';
-import 'package:application/pages/validation_collect_recycle_page.dart';
+import 'package:application/pages/notification_recyclable.dart';
 import 'package:application/repository/authentification_repository.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
