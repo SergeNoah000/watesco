@@ -1,8 +1,8 @@
 import 'package:application/auth/controller/collecte_controller.dart';
 import 'package:application/auth/controller/collecte_statistique_controller.dart';
+import 'package:application/pages/admin/dashboard_admin.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 class WasteStatsPage extends StatefulWidget {
   const WasteStatsPage({super.key});
@@ -26,8 +26,18 @@ class _WasteStatsPageState extends State<WasteStatsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Déchets collecter'),
-        backgroundColor: Colors.greenAccent,
+        backgroundColor: const Color(0xFF81C784),
+        title: const Text('Graph des déchets collectés',
+          style: TextStyle(
+            color: Colors.white,
+          ),
+        ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () {
+            Get.offAll(() => const DashboardAdmin());
+          },
+        ),
       ),
       body: FutureBuilder<Map<String, Map<String, double>>>(
         future: _wasteDataFuture,
@@ -37,7 +47,7 @@ class _WasteStatsPageState extends State<WasteStatsPage> {
           } else if (snapshot.hasError) {
             return Center(child: Text('Error: ${snapshot.error}'));
           } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text('Aucune données trouvé'));
+            return const Center(child: Text('Aucune données trouvées'));
           } else {
             _months = snapshot.data!.keys.toList();
             _selectedMonthYear ??= _months.first;

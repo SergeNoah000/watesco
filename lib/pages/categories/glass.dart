@@ -19,7 +19,10 @@ class _GlassState extends State<Glass> {
           width: width,
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Colors.greenAccent, Colors.teal],
+              colors: [
+                Color(0xFF81C784),
+                Colors.teal
+              ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),

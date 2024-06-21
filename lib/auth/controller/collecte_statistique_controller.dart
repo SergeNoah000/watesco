@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 class WasteChart extends StatelessWidget {
   final Map<String, Map<String, double>> wasteData;
 
-  WasteChart({required this.wasteData});
+  const WasteChart({super.key, required this.wasteData});
 
   @override
   Widget build(BuildContext context) {
@@ -20,6 +20,12 @@ class WasteChart extends StatelessWidget {
       'Paper': Colors.purple,
     };
 
+    // Calculer les quantités totales pour chaque type de déchet
+    Map<String, double> totalWasteQuantities = {};
+    wasteColors.keys.forEach((type) {
+      totalWasteQuantities[type] = 0.0;
+    });
+
     // Construire les barres du graphique
     for (int i = 0; i < months.length; i++) {
       Map<String, double> monthData = wasteData[months[i]]!;
@@ -28,7 +34,9 @@ class WasteChart extends StatelessWidget {
       // Créer des barres pour chaque type de déchet
       wasteColors.forEach((type, color) {
         if (monthData.containsKey(type)) {
-          barRods.add(BarChartRodData(toY: monthData[type]!, color: color));
+          double value = monthData[type]!;
+          barRods.add(BarChartRodData(toY: value, color: color));
+          totalWasteQuantities[type] = (totalWasteQuantities[type] ?? 0) + value;
         }
       });
 
@@ -49,8 +57,8 @@ class WasteChart extends StatelessWidget {
             height: 16,
             color: entry.value,
           ),
-          SizedBox(width: 8),
-          Text(entry.key),
+          const SizedBox(width: 8),
+          Text('${entry.key}: ${totalWasteQuantities[entry.key]!.toStringAsFixed(2)} kg'),
         ],
       );
     }).toList();

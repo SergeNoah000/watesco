@@ -2,10 +2,12 @@ import 'package:application/auth/model/recycle_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class RecycleRepository {
   final _db = FirebaseFirestore.instance;
 
+  // methode pour créer les dechets recyclable
   Future<void> createRecycle(RecycleModel dirt) async {
     await _db.collection("Recyclage").add(dirt.toJson()).then(
           (value) {
@@ -62,9 +64,11 @@ class RecycleRepository {
     }
   }
 
+  // methode pour affiche les pré collete de déchet recycle du client
   Future<void> updateRecycle(RecycleModel recycle) async {
-    await _db.collection("Recyclage").doc(recycle.id).update({"isValidated": true});
+    await _db.collection("Recyclage").doc(recycle.id).update(recycle.toJson());
   }
+
 
   Future<List<Map<String, dynamic>>> getUserRecycleCategories(String userEmail) async {
     try {
@@ -84,6 +88,48 @@ class RecycleRepository {
     }
   }
 
+  // Methode pour obtenir les catégories de déchets validés
+  Future<Map<String, Map<String, double>>> getValidatedWasteData() async {
+    try {
+      final QuerySnapshot<Map<String, dynamic>> snapshot = await _db.collection('Recyclage').get();
 
+      Map<String, Map<String, double>> aggregatedData = {};
+
+      for (var doc in snapshot.docs) {
+        var recycleModel = RecycleModel.fromSnapshot(doc);
+        DateTime date = DateFormat('yyyy-MM-dd').parse(recycleModel.date);
+        String monthYear = DateFormat('MMM yyyy').format(date); // Group by month and year
+
+        if (!aggregatedData.containsKey(monthYear)) {
+          aggregatedData[monthYear] = {
+            'Plastique': 0.0,
+            'Verre': 0.0,
+            'Metal': 0.0,
+            'Organique': 0.0,
+            'Papier': 0.0,
+          };
+        }
+
+        for (var category in recycleModel.categories) {
+          if (category['isValidated'] == true) {
+            String type = category['categoryName'];
+            double amount = category['kilos'];
+
+            if (aggregatedData[monthYear]!.containsKey(type)) {
+              aggregatedData[monthYear]![type] = (aggregatedData[monthYear]![type] ?? 0.0) + amount;
+            } else {
+              // Si la catégorie n'existe pas encore pour ce mois et cette année, l'ajouter
+              aggregatedData[monthYear]![type] = amount;
+            }
+          }
+        }
+      }
+
+      print("Aggregated Data: $aggregatedData");
+      return aggregatedData;
+    } catch (e) {
+      throw Exception("Erreur lors de la récupération des données validées: $e");
+    }
+  }
 
 }

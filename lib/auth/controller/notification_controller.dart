@@ -37,16 +37,21 @@ class NotificaController extends GetxController {
 
   // Afficher les demande de collecte de déchets dans la zone du collecteur
   Future<List<CollectModel>> getAllDemand() async {
-    final email = _authRepo.firebaseUser.value?.email;
-    if (email != null) {
-      final user = await _userRepo.getUserDetails(email);
-      if (user != null && user.address != null) {
-        final address = user.address!;
-        return await _collectRepo.allDirt(address: address);
-      }
-    }
-    return [];
+        return await _collectRepo.allDirt();
   }
+
+
+  // Future<List<CollectModel>> getAllDemand() async {
+  //   final email = _authRepo.firebaseUser.value?.email;
+  //   if (email != null) {
+  //     final user = await _userRepo.getUserDetails(email);
+  //     if (user != null && user.address != null) {
+  //       final address = user.address!;
+  //       return await _collectRepo.allDirt(address: address);
+  //     }
+  //   }
+  //   return [];
+  // }
 
   // Fonction pour pouvoir accepter les demandes de collect de déchet
   Future<void> acceptDemand(CollectModel model) async {
@@ -112,7 +117,7 @@ class NotificaController extends GetxController {
     final index = recycle.categories.indexWhere((cat) => cat['categoryName'] == categoryName);
     if (index != -1 && !(recycle.categories[index]['isValidated'] ?? false)) {
       recycle.categories[index]['isValidated'] = true;
-      await _recycleRepo.updateRecycle(recycle);  // Add this line to update Firestore
+      await _recycleRepo.updateRecycle(recycle); // Mettre à jour la base de données Firestore
       update();
     }
   }

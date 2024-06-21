@@ -36,7 +36,7 @@ class _InscriptionState extends State<Inscription> {
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(10),
           child : AppBar(
-            backgroundColor: Colors.greenAccent,
+            backgroundColor: const Color(0xFF81C784),
           ),
         ),
         body: Center(
@@ -61,7 +61,7 @@ class _InscriptionState extends State<Inscription> {
                             children: [
                               Text("Bienvenue",
                                   style: TextStyle(
-                                    color: Colors.greenAccent,
+                                    color: Color(0xFF81C784),
                                     fontSize: 20,
                                     fontWeight: FontWeight.bold,
                                   )),
@@ -293,7 +293,7 @@ class _InscriptionState extends State<Inscription> {
                             width: MediaQuery.of(context).size.width * .9,
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(8),
-                                color: Colors.greenAccent),
+                                color: const Color(0xFF81C784),),
                             child: TextButton(onPressed: () {
                               if (_formKey.currentState!.validate()){
                                 final user = UserModel(
@@ -328,27 +328,11 @@ class _InscriptionState extends State<Inscription> {
                                         builder: (context) => const LoginPage()));
                               },
                                   child: const Text("Connexion",
-                                      style: TextStyle(color: Colors.greenAccent)))
+                                      style: TextStyle(color: Color(0xFF81C784))))
                             ],
                           ),
                           const SizedBox(height: 10,),
 
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              const Text("Où"),
-                              const SizedBox(height: 15,),
-                              SizedBox(
-                                width: double.infinity,
-                                child: OutlinedButton.icon(
-                                  icon: const Image(image: AssetImage("lib/assets/google.png"), width: 20.0,),
-                                  onPressed: () {},
-                                  label: const Text("Connecter vous avec Google"),
-
-                                ),
-                              )
-                            ],
-                          ),
                         ]
                     )
                 )

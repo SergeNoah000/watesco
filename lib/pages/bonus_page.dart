@@ -12,7 +12,7 @@ class BonusPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.greenAccent,
+        backgroundColor: const Color(0xFF81C784),
         title: Center(
           child: Text(
             "Precollecte Valider",

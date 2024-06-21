@@ -20,7 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: Colors.greenAccent, // Couleur de fond verte
+        color: const Color(0xFF81C784), // Couleur de fond verte
         child: Center(
           child: SingleChildScrollView(
             child: Padding(

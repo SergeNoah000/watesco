@@ -1,178 +1,149 @@
 import 'package:application/auth/controller/payment_controller.dart';
-import 'package:application/pages/navigation_bar.dart';
-import 'package:application/pages/tranformer_interface/nav_bar.dart';
-import 'package:application/pages/tranformer_interface/transaction_page.dart';
+import 'package:application/auth/model/payment_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class PaiementPage extends StatefulWidget {
-  const PaiementPage({super.key});
+class PaymentFormPage extends StatefulWidget {
+  const PaymentFormPage({super.key});
 
   @override
-  State<PaiementPage> createState() => _PaiementPageState();
+  _PaymentFormPageState createState() => _PaymentFormPageState();
 }
 
-class _PaiementPageState extends State<PaiementPage> {
-
+class _PaymentFormPageState extends State<PaymentFormPage> {
+  String selectedPaymentMethod = 'Orange Money';
   final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(PaymentController());
+
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.greenAccent,
-        elevation: 0,
-        title: const Text('Paiement', style: TextStyle(color: Colors.white)),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.white),
-          onPressed: () {
-            // Navigate to login screen
-            Get.offAll(() => const NavBar());
-          },
+        backgroundColor: const Color(0xFF81C784),
+        title: const Center(
+          child: Text(
+            "Formulaire de Paiement",
+            style: TextStyle(
+              fontSize: 25,
+              color: Colors.white,
+              fontWeight: FontWeight.w500,
+              letterSpacing: 1,
+            ),
+          ),
         ),
       ),
-      body: Center(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: Form(
-              key: _formKey, // Use the form key here
-              child: Column(
-                children: [
-                  // logo
-                  Image.asset(
-                    "lib/assets/Payment.jpg",
-                    width: 200,
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Form(
+          key: _formKey,
+          child: ListView(
+            children: [
+              DropdownButtonFormField<String>(
+                decoration: const InputDecoration(
+                  labelText: 'Mode de paiement',
+                  border: OutlineInputBorder(),
+                ),
+                value: selectedPaymentMethod,
+                items: const [
+                  DropdownMenuItem(
+                    value: 'Orange Money',
+                    child: Text('Orange Money'),
                   ),
-                  const SizedBox(height: 15),
-
-                  // text
-                  const Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Text("Entrez vos informations",
-                          style: TextStyle(
-                            color: Colors.greenAccent,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          )),
-                    ],
-                  ),
-
-                  // Email field
-                  Container(
-                    margin: const EdgeInsets.all(8),
-                    padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: Colors.grey.shade100,
-                    ),
-                    child: TextFormField(
-                      controller: controller.email,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return "Entrez l'adresse mail";
-                        }
-                        final emailRegExp =
-                        RegExp(r'^[\w\.-]+@[\w\.-]+\.[\w]{2,4}$');
-
-                        if (!emailRegExp.hasMatch(value)) {
-                          return 'Invalid email address';
-                        }
-                        return null;
-                      },
-                      decoration: const InputDecoration(
-                        prefixIcon: Icon(Icons.mail_outline_outlined),
-                        border: InputBorder.none,
-                        hintText: "Email",
-                      ),
-                    ),
-                  ),
-
-                  // Amount field
-                  Container(
-                    margin: const EdgeInsets.all(8),
-                    padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: Colors.grey.shade100,
-                    ),
-                    child: TextFormField(
-                      controller: controller.amount,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return "Entrez le montant";
-                        }
-                        return null;
-                      },
-                      decoration: const InputDecoration(
-                        prefixIcon: Icon(Icons.comment_bank_outlined),
-                        border: InputBorder.none,
-                        hintText: "Montant",
-                      ),
-                    ),
-                  ),
-
-                  // Reference field
-                  Container(
-                    margin: const EdgeInsets.all(8),
-                    padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: Colors.grey.shade100,
-                    ),
-                    child: TextFormField(
-                      controller: controller.reference,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return "Entrez la reference";
-                        }
-                        return null;
-                      },
-                      decoration: const InputDecoration(
-                        prefixIcon: Icon(Icons.comment_bank_outlined),
-                        border: InputBorder.none,
-                        hintText: "Reference",
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 10),
-                  // Payment button
-                  Container(
-                    height: 55,
-                    width: MediaQuery
-                        .of(context)
-                        .size
-                        .width * .9,
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        color: Colors.greenAccent),
-                    child: TextButton(
-                      onPressed: () {
-                        if (!_formKey.currentState!.validate()) {
-                          return;
-                        }
-                        Navigator.push(context, MaterialPageRoute(
-                            builder: (context) => TransactionPage(
-                              amount: controller.amount.text,
-                              email: controller.email.text,
-                              reference: controller.reference.text,
-                            )));
-                      },
-                      child: const Text(
-                        "Effectuer Paiement",
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ),
+                  DropdownMenuItem(
+                    value: 'MTN Money',
+                    child: Text('MTN Money'),
                   ),
                 ],
+                onChanged: (value) {
+                  setState(() {
+                    selectedPaymentMethod = value!;
+                  });
+                },
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Veuillez sélectionner un mode de paiement';
+                  }
+                  return null;
+                },
               ),
-            ),
+              const SizedBox(height: 20),
+              TextFormField(
+                controller: controller.phone,
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.phone),
+                  labelText: 'Numero de Telephone',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Veuillez entrer le numero';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 20),
+              TextFormField(
+                controller: controller.desphone,
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.phone),
+                  labelText: 'Numero de Telephone du Destinataire',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Veuillez entrer le numero';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 20),
+              TextFormField(
+                controller: controller.amount,
+                decoration: const InputDecoration(
+                  prefixIcon: Icon(Icons.attach_money_outlined),
+                  labelText: 'Montant',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Veuillez entrer le montant';
+                  }
+                  if (double.tryParse(value) == null) {
+                    return 'Veuillez entrer un montant valide';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  backgroundColor: const Color(0xFF81C784),
+                  padding: const EdgeInsets.symmetric(vertical: 15),
+                ),
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    final money = PaymentModel(
+                      date: DateTime.now().toString(),
+                      desphone: controller.desphone.text.trim(),
+                      phone: controller.phone.text.trim(),
+                      amount: double.tryParse(controller.amount.text) ?? 0.0,
+                      selectedPayment: selectedPaymentMethod,
+                    );
+
+                    controller.createPayment(money);
+                  }
+                },
+                child: const Text(
+                  'Valider le paiement',
+                  style: TextStyle(fontSize: 18),
+                ),
+              ),
+            ],
           ),
         ),
       ),

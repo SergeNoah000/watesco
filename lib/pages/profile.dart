@@ -19,17 +19,23 @@ class _ProfileState extends State<Profile> {
     final controller = Get.put(ProfileController());
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.greenAccent,
-        title: Center(
+        backgroundColor: const Color(0xFF81C784),
+        title: const Center(
           child: Text(
           "Profile",
-          style: Theme.of(context).textTheme.headline4,),
+        style: TextStyle(
+        fontSize: 25,
+        color: Colors.white,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 1,
+             ),
           ),
       ),
-      body: SingleChildScrollView(
-        child: Container(
-          padding: const EdgeInsets.all(9.0),
-          child: FutureBuilder(
+      ),
+        body: SingleChildScrollView(
+          child: Container(
+            padding: const EdgeInsets.all(9.0),
+            child: FutureBuilder(
             future: controller.getUserData(),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.done) {
@@ -186,7 +192,7 @@ class _ProfileState extends State<Profile> {
                               width: MediaQuery.of(context).size.width * .9,
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(8),
-                                  color: Colors.greenAccent),
+                                  color: const Color(0xFF81C784),),
                               child: TextButton(onPressed: () async {
                                 final userData = UserModel(
                                     id: user.id,

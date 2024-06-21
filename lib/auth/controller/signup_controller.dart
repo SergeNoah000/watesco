@@ -19,9 +19,11 @@ class SignupController extends GetxController {
   final RxString sector = ''.obs;
   final password = TextEditingController();
   final phone = TextEditingController();
+  RxList<UserModel> usersBySector = RxList<UserModel>();
 
 
   final userRepo = Get.put(UserRepository());
+  final _authRepo = Get.put(AuthentificationRepository());
 
   // Méthode pour vider les champs de texte
   void clearFields() {
@@ -63,6 +65,20 @@ class SignupController extends GetxController {
     String? error = AuthentificationRepository.instance.createUserWithEmailAndPassword(email, password) as String?;
     if (error != null) {
       Get.showSnackbar(GetSnackBar(message: error.toString(),));
+    }
+  }
+
+  // function to retrieve information's of collecteur
+  Future<List<UserModel>> fetchUsersBySector(String sector) async {
+    try {
+      final users = await userRepo.getUsersBySector(sector);
+      return users;
+    } catch (e) {
+      Get.snackbar("Erreur", "Impossible de récupérer les utilisateurs.",
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.redAccent.withOpacity(0.1),
+          colorText: Colors.red);
+      return [];
     }
   }
 }

@@ -28,11 +28,17 @@ class CollectRepository extends GetxController {
 
   }
 
-  Future<List<CollectModel>> allDirt({required String address}) async {
-    final snapshot = await _db.collection("Collect").where("Address", isEqualTo: address).get();
+  Future<List<CollectModel>> allDirt() async {
+    final snapshot = await _db.collection("Collect").get();
     final userData = snapshot.docs.map((e) => CollectModel.fromSnapshot(e)).toList();
     return userData;
   }
+
+  // Future<List<CollectModel>> allDirt({required String address}) async {
+  //   final snapshot = await _db.collection("Collect").where("Address", isEqualTo: address).get();
+  //   final userData = snapshot.docs.map((e) => CollectModel.fromSnapshot(e)).toList();
+  //   return userData;
+  // }
 
   // Future<List<CollectModel>> allDirt(String address) async {
   //   final snapshot = await _db.collection("Collect").where("Address", isEqualTo: address).get();

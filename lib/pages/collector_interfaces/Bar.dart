@@ -32,28 +32,21 @@ class _BarCollectorState extends State<BarCollector> {
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.home_rounded,
-                color: control.selectedIndex.value == 0 ? Colors.green : Colors.grey,
-              ),
-              label: '',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.notification_important_rounded,
-                color: control.selectedIndex.value == 1 ? Colors.green : Colors.grey,
+                color: control.selectedIndex.value == 0 ? const Color(0xFF81C784) : Colors.grey,
               ),
               label: '',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.location_pin,
-                color: control.selectedIndex.value == 2 ? Colors.green : Colors.grey,
+                color: control.selectedIndex.value == 1 ? const Color(0xFF81C784) : Colors.grey,
               ),
               label: '',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.person_rounded,
-                color: control.selectedIndex.value == 3 ? Colors.green : Colors.grey,
+                color: control.selectedIndex.value == 2 ? const Color(0xFF81C784) : Colors.grey,
               ),
               label: '',
             ),
@@ -70,7 +63,6 @@ class NavigationController extends GetxController {
 
   final screens = [
     const DashboardCollector(), // Example for Dashboard page
-    const NotificationCollector(), // Example for Notification page
     const MapPage(), // Example for Location page
     const Profile(),
   ];

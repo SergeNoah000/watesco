@@ -1,6 +1,7 @@
 import 'package:application/auth/controller/collecte_controller.dart';
 import 'package:application/auth/controller/login_controller.dart';
 import 'package:application/auth/controller/signup_controller.dart';
+import 'package:application/pages/admin/dashboard_admin.dart';
 import 'package:application/pages/collector_interfaces/Bar.dart';
 import 'package:application/pages/splash_screen.dart';
 import 'package:application/pages/tranformer_interface/nav_bar.dart';
@@ -28,17 +29,17 @@ class AuthentificationRepository extends GetxController {
     ever(firebaseUser, _setInitialScreen);
   }
 
-  Future<void> _setInitialScreen(User? user) async {
-    if (user == null) {
-      Get.offAll(() => const SplashScreen());
-    } else {
-      final userDetails = await _userRepo.getUserDetails(user.email!);
-      if (userDetails != null) {
-        _openPageBasedOnSector(userDetails.sector ?? '');
-      } else {
-        Get.offAll(() => const Inscription());
-      }
-    }
+   Future<void> _setInitialScreen(User? user) async {
+     if (user == null) {
+       Get.offAll(() => const SplashScreen());
+     } else {
+       final userDetails = await _userRepo.getUserDetails(user.email!);
+       if (userDetails != null) {
+         _openPageBasedOnSector(userDetails.sector ?? '');
+       } else {
+         Get.offAll(() => const Inscription());
+       }
+     }
   }
 
   Future<void> createUserWithEmailAndPassword(String email, String password) async {
@@ -119,6 +120,9 @@ class AuthentificationRepository extends GetxController {
         break;
       case 'Transformateur':
         Get.offAll(() => const NavBar());
+        break;
+      case 'admin':
+        Get.offAll(() => const DashboardAdmin());
         break;
       default:
         Get.offAll(() => const LoginPage());

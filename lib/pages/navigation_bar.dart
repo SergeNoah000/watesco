@@ -32,28 +32,28 @@ class _NavigationBarViewState extends State<NavigationBarView> {
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.home_rounded,
-                color: control.selectedIndex.value == 0 ? Colors.green : Colors.grey,
+                color: control.selectedIndex.value == 0 ? const Color(0xFF81C784) : Colors.grey,
               ),
               label: '',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.notification_important_rounded,
-                color: control.selectedIndex.value == 1 ? Colors.green : Colors.grey,
+                color: control.selectedIndex.value == 1 ? const Color(0xFF81C784) : Colors.grey,
               ),
               label: '',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.location_pin,
-                color: control.selectedIndex.value == 2 ? Colors.green : Colors.grey,
+                color: control.selectedIndex.value == 2 ? const Color(0xFF81C784) : Colors.grey,
               ),
               label: '',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.person_rounded,
-                color: control.selectedIndex.value == 3 ? Colors.green : Colors.grey,
+                color: control.selectedIndex.value == 3 ? const Color(0xFF81C784) : Colors.grey,
               ),
               label: '',
             ),
@@ -71,7 +71,7 @@ class NavigationController extends GetxController {
   final screens = [
     const Dashboard(), // Example for Dashboard page
     const NotificationPage(), // Example for Notification page
-    const WasteStatsPage(), // Example for Location page
+    const MapPage(), // Example for Location page
     const Profile(),
   ];
 }

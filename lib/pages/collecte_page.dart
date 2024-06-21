@@ -26,9 +26,13 @@ class _CollectePageState extends State<CollectePage> {
     final controller = Get.put(CollectController());
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.greenAccent,
+        backgroundColor: const Color(0xFF81C784),
         elevation: 0,
-        //title: const Text('Retour'), // Ajout du titre 'Retour' à la place du titre de la page
+        title: const Text('Demande Pré collecte',
+          style: TextStyle(
+            color: Colors.white,
+          ),
+        ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () {
@@ -44,7 +48,7 @@ class _CollectePageState extends State<CollectePage> {
 
                         // logo
                         Image.asset(
-                          "lib/assets/signup.jpg",
+                          "lib/assets/camion.jpg",
                           width: 200,
                         ),
                         const SizedBox(height: 15,
@@ -55,21 +59,21 @@ class _CollectePageState extends State<CollectePage> {
                           decoration: InputDecoration(
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                             labelText: "Veuillez choisir une date",
                             labelStyle: const TextStyle(
                               fontSize: 16,
                               color: Colors.black,
                             ),
-                            prefixIcon: const Icon(Icons.calendar_month_outlined, color: Colors.greenAccent),
+                            prefixIcon: const Icon(Icons.calendar_month_outlined, color: Color(0xFF81C784),),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                           ),
                           style: const TextStyle(color: Colors.black),
@@ -99,14 +103,14 @@ class _CollectePageState extends State<CollectePage> {
                               fontSize: 16,
                               color: Colors.black,
                             ),
-                            prefixIcon: const Icon(Icons.access_time_outlined, color: Colors.greenAccent),
+                            prefixIcon: const Icon(Icons.access_time_outlined, color: Color(0xFF81C784)),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                           ),
                           onTap: () async {
@@ -132,14 +136,14 @@ class _CollectePageState extends State<CollectePage> {
                               fontSize: 16,
                               color: Colors.black,
                             ),
-                            prefixIcon: const Icon(Icons.local_drink_outlined, color: Colors.greenAccent),
+                            prefixIcon: const Icon(Icons.local_drink_outlined, color: Color(0xFF81C784),),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                           ),
                           keyboardType: TextInputType.number,
@@ -156,14 +160,14 @@ class _CollectePageState extends State<CollectePage> {
                               fontSize: 16,
                               color: Colors.black,
                             ),
-                            prefixIcon: const Icon(Icons.science_outlined, color: Colors.greenAccent),
+                            prefixIcon: const Icon(Icons.science_outlined, color: Color(0xFF81C784),),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                           ),
                           keyboardType: TextInputType.number,
@@ -180,14 +184,14 @@ class _CollectePageState extends State<CollectePage> {
                               fontSize: 16,
                               color: Colors.black,
                             ),
-                            prefixIcon: const Icon(Icons.local_restaurant_outlined, color: Colors.greenAccent),
+                            prefixIcon: const Icon(Icons.local_restaurant_outlined, color: Color(0xFF81C784),),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                           ),
                           keyboardType: TextInputType.number,
@@ -204,14 +208,14 @@ class _CollectePageState extends State<CollectePage> {
                               fontSize: 16,
                               color: Colors.black,
                             ),
-                            prefixIcon: const Icon(Icons.apple_outlined, color: Colors.greenAccent),
+                            prefixIcon: const Icon(Icons.apple_outlined, color: Color(0xFF81C784),),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                           ),
                           keyboardType: TextInputType.number,
@@ -228,14 +232,14 @@ class _CollectePageState extends State<CollectePage> {
                               fontSize: 16,
                               color: Colors.black,
                             ),
-                            prefixIcon: const Icon(Icons.description_outlined, color: Colors.greenAccent),
+                            prefixIcon: const Icon(Icons.description_outlined, color: Color(0xFF81C784),),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(15),
-                              borderSide: const BorderSide(color: Colors.greenAccent),
+                              borderSide: const BorderSide(color: Color(0xFF81C784),),
                             ),
                           ),
                           keyboardType: TextInputType.number,
@@ -248,7 +252,7 @@ class _CollectePageState extends State<CollectePage> {
                           width: MediaQuery.of(context).size.width * .9,
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8),
-                              color: Colors.greenAccent),
+                              color: const Color(0xFF81C784),),
                           child: TextButton(
                               onPressed: () {
 

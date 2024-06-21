@@ -1,33 +1,28 @@
 
+class PaymentModel {
+  final String? id;
+  final double? amount;
+  final String ? phone;
+  final String ? desphone;
+  final String ? selectedPayment;
+  final String ? date;
 
-class Payment {
-  final String amount;
-  final String reference;
-  final String currency;
-  final String email;
-
-  Payment({
+  PaymentModel({
+    this.id,
     required this.amount,
-    required this.reference,
-    required this.currency,
-    required this.email,
+    required this.phone,
+    required this.desphone,
+    required this.selectedPayment,
+    required this.date
   });
 
-  factory Payment.fromJson(Map<String, dynamic> json) {
-    return Payment(
-        amount: json['amount'],
-        reference: json['reference'],
-        currency: json['currency'],
-        email: json['email']
-    );
-  }
-
-  Map<String, dynamic>toJson() {
-    return{
-      'amount': amount,
-      'reference': reference,
-      'currency': currency,
-      'email': email
+  toJson() {
+    return {
+      "Mode de paiement": selectedPayment,
+      "Numero de Telephone": phone,
+      "Numero du destinataire": desphone,
+      "Montant": amount,
+      "Date" : date,
     };
   }
 }

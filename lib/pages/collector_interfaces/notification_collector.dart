@@ -1,5 +1,7 @@
 import 'package:application/auth/controller/notification_controller.dart';
 import 'package:application/auth/model/collecte_model.dart';
+import 'package:application/pages/collector_interfaces/Bar.dart';
+import 'package:application/pages/collector_interfaces/dashboard_collector.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -17,13 +19,19 @@ class _NotificationCollectorState extends State<NotificationCollector> {
     Widget build(BuildContext context) {
       return Scaffold(
         appBar: AppBar(
-          backgroundColor: Colors.greenAccent,
+          backgroundColor: const Color(0xFF81C784),
           title: Center(
             child: Text(
-              "Demande de Precollecte",
+              "Liste des demandes",
               style: Theme.of(context).textTheme.headline4!.copyWith(color: Colors.white),
             ),
           ),
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back, color: Colors.white),
+              onPressed: () {
+                Get.offAll(() => const BarCollector());
+              },
+            ),
         ),
         body: Container(
           padding: const EdgeInsets.all(16.0),
@@ -89,7 +97,7 @@ class _NotificationCollectorState extends State<NotificationCollector> {
                                         setState(() {});
                                       },
                                       style: TextButton.styleFrom(
-                                        backgroundColor: Colors.greenAccent,
+                                        backgroundColor: const Color(0xFF81C784),
                                       ),
                                       child: const Text(
                                         "Valider demande",

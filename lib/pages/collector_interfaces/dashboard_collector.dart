@@ -14,16 +14,10 @@ class DashboardCollector extends StatefulWidget {
 class _DashboardCollectorState extends State<DashboardCollector> {
     List imgData = [
       "lib/assets/poubelle.png",
-      "lib/assets/recyclage.png",
-      "lib/assets/categorie.jpeg",
-      "lib/assets/mini.jpeg"
     ];
 
     List titles = [
-      "Collecte",
-      "Recyclage",
-      "Categorie",
-      "Bonus"
+      "Demande",
     ];
 
     @override
@@ -38,7 +32,10 @@ class _DashboardCollectorState extends State<DashboardCollector> {
             width: width,
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [Colors.greenAccent, Colors.teal],
+                colors: [
+                  Color(0xFF81C784),
+                  Colors.teal
+                ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -132,7 +129,7 @@ class _DashboardCollectorState extends State<DashboardCollector> {
                     ),
                     //height: height,
                     width: width,
-                    padding: const EdgeInsets.only(bottom: 210),
+                    padding: const EdgeInsets.only(bottom: 345),
                     child: GridView.builder(
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
@@ -148,16 +145,7 @@ class _DashboardCollectorState extends State<DashboardCollector> {
                             String route;
                             switch (index) {
                               case 0:
-                                route = '/collecte';
-                                break;
-                              case 1:
-                                route = '/recyclage';
-                                break;
-                              case 2:
-                                route = '/categorie';
-                                break;
-                              case 3:
-                                route = '/bonus';
+                                route = '/notification';
                                 break;
                               default:
                                 route = '/';

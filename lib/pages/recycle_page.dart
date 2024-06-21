@@ -40,9 +40,13 @@ class _RecyclagePageState extends State<RecyclagePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.greenAccent,
+        backgroundColor: const Color(0xFF81C784),
         elevation: 0,
-        //title: const Text('Retour'), // Ajout du titre 'Retour' à la place du titre de la page
+        title: const Text('Demande Pré collecte',
+        style: TextStyle(
+          color: Colors.white,
+        ),
+        ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () {
@@ -61,7 +65,7 @@ class _RecyclagePageState extends State<RecyclagePage> {
                     .of(context)
                     .size
                     .width,
-                color: Colors.greenAccent,
+                color: const Color(0xFF81C784),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -109,7 +113,7 @@ class _RecyclagePageState extends State<RecyclagePage> {
               if (currentCategory != null)
                 Container(
                   padding: const EdgeInsets.all(16.0),
-                  color: Colors.greenAccent,
+                  color: const Color(0xFF81C784),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -169,14 +173,14 @@ class _RecyclagePageState extends State<RecyclagePage> {
                     color: Colors.black,
                   ),
                   prefixIcon: const Icon(
-                      Icons.calendar_month_outlined, color: Colors.greenAccent),
+                      Icons.calendar_month_outlined, color: Color(0xFF81C784),),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
-                    borderSide: const BorderSide(color: Colors.greenAccent),
+                    borderSide: const BorderSide(color: Color(0xFF81C784),),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
-                    borderSide: const BorderSide(color: Colors.greenAccent),
+                    borderSide: const BorderSide(color: Color(0xFF81C784),),
                   ),
                 ),
                 onTap: () async {
@@ -207,14 +211,14 @@ class _RecyclagePageState extends State<RecyclagePage> {
                     color: Colors.black,
                   ),
                   prefixIcon: const Icon(
-                      Icons.access_time_outlined, color: Colors.greenAccent),
+                      Icons.access_time_outlined, color: Color(0xFF81C784),),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
-                    borderSide: const BorderSide(color: Colors.greenAccent),
+                    borderSide: const BorderSide(color: Color(0xFF81C784),),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
-                    borderSide: const BorderSide(color: Colors.greenAccent),
+                    borderSide: const BorderSide(color: Color(0xFF81C784),),
                   ),
                 ),
                 onTap: () async {
@@ -238,7 +242,7 @@ class _RecyclagePageState extends State<RecyclagePage> {
                       .width * .9,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    color: Colors.greenAccent,
+                    color: const Color(0xFF81C784),
                   ),
                   child: TextButton(
                     onPressed: () {

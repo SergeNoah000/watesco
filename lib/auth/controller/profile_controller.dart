@@ -1,7 +1,6 @@
 import 'package:application/auth/model/user_model.dart';
 import 'package:application/repository/authentification_repository.dart';
 import 'package:application/repository/user_repository/user_repository.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProfileController extends GetxController {

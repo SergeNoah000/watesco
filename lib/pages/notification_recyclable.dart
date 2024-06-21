@@ -23,9 +23,9 @@ class _PaymentPageState extends State<PaymentPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.greenAccent,
+        backgroundColor: const Color(0xFF81C784),
         title: const Text(
-          'Recycle Categories',
+          'Liste des demande effectuer',
           style: TextStyle(color: Colors.white),
         ),
         leading: IconButton(
@@ -56,7 +56,7 @@ class _PaymentPageState extends State<PaymentPage> {
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     foregroundColor: Colors.white,
-                    backgroundColor: Colors.greenAccent,
+                    backgroundColor: const Color(0xFF81C784),
                     padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
                   ),
                   onPressed: () => controller.filterUserRecyclesByCategory('Verre'),
@@ -130,7 +130,7 @@ class _PaymentPageState extends State<PaymentPage> {
                               children: [
                                 Row(
                                   children: [
-                                    const Icon(Icons.location_on, color: Colors.greenAccent),
+                                    const Icon(Icons.location_on, color: Color(0xFF81C784)),
                                     const SizedBox(width: 5),
                                     Text(
                                       recycle.address ?? '',
@@ -146,7 +146,7 @@ class _PaymentPageState extends State<PaymentPage> {
                             const SizedBox(height: 10),
                             Row(
                               children: [
-                                const Icon(Icons.date_range, color: Colors.greenAccent),
+                                const Icon(Icons.date_range, color: Color(0xFF81C784),),
                                 const SizedBox(width: 5),
                                 Text(recycle.date),
                               ],
@@ -154,7 +154,7 @@ class _PaymentPageState extends State<PaymentPage> {
                             const SizedBox(height: 5),
                             Row(
                               children: [
-                                const Icon(Icons.access_time, color: Colors.greenAccent),
+                                const Icon(Icons.access_time, color: Color(0xFF81C784),),
                                 const SizedBox(width: 5),
                                 Text(recycle.time),
                               ],
@@ -162,7 +162,7 @@ class _PaymentPageState extends State<PaymentPage> {
                             const SizedBox(height: 5),
                             Row(
                               children: [
-                                const Icon(Icons.email, color: Colors.greenAccent),
+                                const Icon(Icons.email, color: Color(0xFF81C784),),
                                 const SizedBox(width: 5),
                                 Text('${recycle.emails}'),
                               ],
@@ -170,7 +170,7 @@ class _PaymentPageState extends State<PaymentPage> {
                             const SizedBox(height: 5),
                             Row(
                               children: [
-                                const Icon(Icons.phone, color: Colors.greenAccent),
+                                const Icon(Icons.phone, color: Color(0xFF81C784),),
                                 const SizedBox(width: 5),
                                 Text('${recycle.phone}'),
                               ],
@@ -182,7 +182,7 @@ class _PaymentPageState extends State<PaymentPage> {
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 20,
-                                  color: Colors.greenAccent,
+                                  color: Color(0xFF81C784),
                                 ),
                               ),
                             ),
@@ -196,7 +196,7 @@ class _PaymentPageState extends State<PaymentPage> {
                             const SizedBox(height: 5),
                             Row(
                               children: [
-                                const Icon(Icons.scale, color: Colors.greenAccent),
+                                const Icon(Icons.scale, color: Color(0xFF81C784),),
                                 const SizedBox(width: 5),
                                 Text('Kilos: ${category['kilos']} Kg'),
                               ],
@@ -204,7 +204,7 @@ class _PaymentPageState extends State<PaymentPage> {
                             const SizedBox(height: 5),
                             Row(
                               children: [
-                                const Icon(Icons.monetization_on, color: Colors.greenAccent),
+                                const Icon(Icons.monetization_on, color: Color(0xFF81C784),),
                                 const SizedBox(width: 5),
                                 Text('Prix par Kilo: ${category['pricePerKilo']} Fcfa'),
                               ],
@@ -225,7 +225,7 @@ class _PaymentPageState extends State<PaymentPage> {
                                 child: Text(
                                   'Commande validée',
                                   style: TextStyle(
-                                    color: Colors.green, // Choisissez la couleur que vous préférez
+                                    color: Color(0xFF81C784), // Choisissez la couleur que vous préférez
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),

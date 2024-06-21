@@ -50,10 +50,18 @@ class UserRepository extends GetxController {
     }
   }
 
+  // Function to retrieve data of users
   Future<List<UserModel>> allUser() async {
     final snapshot = await _db.collection("Users").get();
     final userData = snapshot.docs.map((e) => UserModel.fromSnapshot(e))
         .toList();
+    return userData;
+  }
+
+// Function to retrieve data of particular users using their sectors
+  Future<List<UserModel>> getUsersBySector(String sector) async {
+    final snapshot = await _db.collection("Users").where("Secteur", isEqualTo: sector).get();
+    final userData = snapshot.docs.map((e) => UserModel.fromSnapshot(e)).toList();
     return userData;
   }
 

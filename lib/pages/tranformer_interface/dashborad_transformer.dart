@@ -2,7 +2,6 @@ import 'package:application/pages/login_page.dart';
 import 'package:application/repository/authentification_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class DashboardTransformer extends StatefulWidget {
   const DashboardTransformer({super.key});
@@ -13,15 +12,13 @@ class DashboardTransformer extends StatefulWidget {
 
 class _DashboardTransformerState extends State<DashboardTransformer> {
   List imgData = [
-    "lib/assets/poubelle.png",
-    "lib/assets/categorie.jpeg",
-    "lib/assets/mini.jpeg"
+    "lib/assets/contact.jpg",
+    "lib/assets/basket.jpg",
   ];
 
   List titles = [
-    "Collecte",
-    "Categorie",
-    "Bonus"
+    "Contact",
+    "Article",
   ];
 
   @override
@@ -36,21 +33,13 @@ class _DashboardTransformerState extends State<DashboardTransformer> {
           width: width,
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Colors.greenAccent, Colors.teal],
+              colors: [
+                Color(0xFF81C784),
+                Colors.teal
+              ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            // borderRadius: BorderRadius.only(
-            //   bottomLeft: Radius.circular(30),
-            //   bottomRight: Radius.circular(30),
-            // ),
-            // boxShadow: [
-            //   BoxShadow(
-            //     color: Colors.black26,
-            //     blurRadius: 10,
-            //     offset: Offset(0, 5),
-            //   ),
-            // ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -130,7 +119,7 @@ class _DashboardTransformerState extends State<DashboardTransformer> {
                   ),
                   //height: height,
                   width: width,
-                  padding: const EdgeInsets.only(bottom: 210),
+                  padding: const EdgeInsets.only(bottom: 320),
                   child: GridView.builder(
                     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
@@ -146,13 +135,10 @@ class _DashboardTransformerState extends State<DashboardTransformer> {
                           String route;
                           switch (index) {
                             case 0:
-                              route = '/collecte';
+                              route = '/contact';
                               break;
                             case 1:
-                              route = '/categorie';
-                              break;
-                            case 2:
-                              route = '/bonus';
+                              route = '/notify';
                               break;
                             default:
                               route = '/';

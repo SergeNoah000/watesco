@@ -17,11 +17,16 @@ class _NotificationPageState extends State<NotificationPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.greenAccent,
-        title: Center(
+        backgroundColor: const Color(0xFF81C784),
+        title: const Center(
           child: Text(
-            "Precollecte Valider",
-            style: Theme.of(context).textTheme.headline4!.copyWith(color: Colors.white),
+            "Liste des demande effectuer",
+            style: TextStyle(
+              fontSize: 22,
+              color: Colors.white,
+              fontWeight: FontWeight.w500,
+              letterSpacing: 1,
+            ),
           ),
         ),
       ),
@@ -55,7 +60,7 @@ class _NotificationPageState extends State<NotificationPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 ListTile(
-                                  leading: const Icon(Icons.person_3_outlined, color: Colors.greenAccent),
+                                  leading: const Icon(Icons.person_3_outlined, color: Color(0xFF81C784),),
                                   title: Text(
                                     "Date: ${data.date}",
                                     style: const TextStyle(fontWeight: FontWeight.bold),
@@ -82,7 +87,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                   child: Text(
                                     data.isAccepted ? "Précollecte Validée" : "En Attente",
                                     style: TextStyle(
-                                      color: data.isAccepted ? Colors.green : Colors.orange,
+                                      color: data.isAccepted ? const Color(0xFF81C784) : Colors.orange,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
