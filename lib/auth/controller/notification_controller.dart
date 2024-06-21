@@ -99,7 +99,7 @@ class NotificaController extends GetxController {
       filterUserRecyclesByCategory(selectedUserCategory.value);
     }
   }
-
+// Filtre  les données de recyclage par category et en fonction de l'email de l'utilisateur
   void filterUserRecyclesByCategory(String category) {
     isLoading.value = true;
     selectedUserCategory.value = category;

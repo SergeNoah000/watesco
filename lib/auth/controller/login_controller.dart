@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:application/repository/authentification_repository.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
