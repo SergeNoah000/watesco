@@ -24,7 +24,7 @@ class _DashboardTransformerState extends State<DashboardTransformer> {
   @override
   Widget build(BuildContext context) {
     final authRepo = Get.put(AuthentificationRepository());
-    var height, width;
+    double height, width;
     height = MediaQuery.of(context).size.height;
     width = MediaQuery.of(context).size.width;
     return Scaffold(
@@ -33,10 +33,7 @@ class _DashboardTransformerState extends State<DashboardTransformer> {
           width: width,
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                Color(0xFF81C784),
-                Colors.teal
-              ],
+              colors: [Color(0xFF81C784), Colors.teal],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -44,7 +41,7 @@ class _DashboardTransformerState extends State<DashboardTransformer> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
+              SizedBox(
                 height: height * 0.23,
                 width: width,
                 child: Column(
@@ -121,7 +118,8 @@ class _DashboardTransformerState extends State<DashboardTransformer> {
                   width: width,
                   padding: const EdgeInsets.only(bottom: 320),
                   child: GridView.builder(
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       childAspectRatio: 1.1,
                       mainAxisSpacing: 25,
@@ -146,7 +144,8 @@ class _DashboardTransformerState extends State<DashboardTransformer> {
                           Navigator.pushNamed(context, route);
                         },
                         child: Container(
-                          margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                          margin: const EdgeInsets.symmetric(
+                              vertical: 0, horizontal: 20),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(20),
                             color: Colors.white,
@@ -161,22 +160,23 @@ class _DashboardTransformerState extends State<DashboardTransformer> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
-                              Image.asset(imgData[index],
+                              Image.asset(
+                                imgData[index],
                                 width: 100,
                               ),
-                              Text(titles[index],
+                              Text(
+                                titles[index],
                                 style: const TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
-                                ),)
+                                ),
+                              )
                             ],
                           ),
                         ),
                       );
-
                     },
                   ),
-
                 ),
               ),
             ],

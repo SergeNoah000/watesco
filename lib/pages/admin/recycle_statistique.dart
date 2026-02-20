@@ -1,10 +1,8 @@
-import 'package:application/auth/controller/recycle_controller.dart';
 import 'package:application/auth/controller/recycle_statistique_controller.dart';
 import 'package:application/pages/admin/dashboard_admin.dart';
 import 'package:application/repository/recycle_repository/recycle_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 class RecycleWasteStatsPage extends StatefulWidget {
   const RecycleWasteStatsPage({super.key});

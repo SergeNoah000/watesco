@@ -6,7 +6,11 @@ class TransactionPage extends StatelessWidget {
   final String email;
   final String reference;
 
-  const TransactionPage({Key? key, required this.amount, required this.email, required this.reference}) : super(key: key);
+  const TransactionPage(
+      {super.key,
+      required this.amount,
+      required this.email,
+      required this.reference});
 
   @override
   Widget build(BuildContext context) {
@@ -34,22 +38,23 @@ class TransactionPage extends StatelessWidget {
                     'notify_url': 'https://mondomaine.com/notify/'
                   },
                   paymentData: <String, dynamic>{
-                    'transaction_id': transactionId, // Using dynamically generated transaction_id
+                    'transaction_id':
+                        transactionId, // Using dynamically generated transaction_id
                     'amount': double.parse(amount),
                     'currency': 'XAF',
                     'channels': 'ALL',
-                    'description': 'Payment for $reference' // Using reference in description
+                    'description':
+                        'Payment for $reference' // Using reference in description
                     //'lang': "FR",
                   },
                   waitResponse: (response) {
-                    print('Payment response: $response');
+                    debugPrint('Payment response: $response');
                     // Inspect the response to understand what's returned
                   },
                   onError: (error) {
-                    print('Payment error: $error');
+                    debugPrint('Payment error: $error');
                     // Inspect the error to understand what went wrong
                   },
-
                 ),
               ),
             );
@@ -60,7 +65,6 @@ class TransactionPage extends StatelessWidget {
     );
   }
 }
-
 
 // import 'dart:convert';
 // import 'package:flutter/material.dart';

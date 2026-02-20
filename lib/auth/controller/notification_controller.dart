@@ -1,11 +1,8 @@
-import 'package:application/auth/controller/recycle_controller.dart';
 import 'package:application/auth/model/collecte_model.dart';
 import 'package:application/auth/model/recycle_model.dart';
 import 'package:application/repository/authentification_repository.dart';
 import 'package:application/repository/collect_repository/collecte_repository.dart';
 import 'package:application/repository/recycle_repository/recycle_repository.dart';
-import 'package:application/repository/user_repository/user_repository.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class NotificaController extends GetxController {
@@ -16,7 +13,6 @@ class NotificaController extends GetxController {
 
   final _collectRepo = Get.put(CollectRepository());
   final _recycleRepo = Get.put(RecycleRepository());
-  final _userRepo = Get.put(UserRepository());
   final _authRepo = Get.put(AuthentificationRepository());
 
   final allRecycles = <RecycleModel>[].obs;
@@ -37,9 +33,8 @@ class NotificaController extends GetxController {
 
   // Afficher les demande de collecte de déchets dans la zone du collecteur
   Future<List<CollectModel>> getAllDemand() async {
-        return await _collectRepo.allDirt();
+    return await _collectRepo.allDirt();
   }
-
 
   // Future<List<CollectModel>> getAllDemand() async {
   //   final email = _authRepo.firebaseUser.value?.email;
@@ -65,7 +60,7 @@ class NotificaController extends GetxController {
     final email = _authRepo.firebaseUser.value?.email;
     if (email != null) {
       final dirtDetails = await _collectRepo.getDirtDetails(email);
-      return dirtDetails?.whereType<CollectModel>().toList() ?? [];
+      return dirtDetails.whereType<CollectModel>().toList();
     }
     return [];
   }
@@ -99,6 +94,7 @@ class NotificaController extends GetxController {
       filterUserRecyclesByCategory(selectedUserCategory.value);
     }
   }
+
 // Filtre  les données de recyclage par category et en fonction de l'email de l'utilisateur
   void filterUserRecyclesByCategory(String category) {
     isLoading.value = true;
@@ -106,18 +102,22 @@ class NotificaController extends GetxController {
     if (category.isEmpty) {
       filteredUserRecycles.assignAll(allUserRecycles);
     } else {
-      filteredUserRecycles.assignAll(
-          allUserRecycles.where((recycle) => recycle.categories.any((cat) => cat['categoryName'] == category)).toList()
-      );
+      filteredUserRecycles.assignAll(allUserRecycles
+          .where((recycle) =>
+              recycle.categories.any((cat) => cat['categoryName'] == category))
+          .toList());
     }
     isLoading.value = false;
   }
 
-  Future<void> validateCategory(RecycleModel recycle, String categoryName) async {
-    final index = recycle.categories.indexWhere((cat) => cat['categoryName'] == categoryName);
+  Future<void> validateCategory(
+      RecycleModel recycle, String categoryName) async {
+    final index = recycle.categories
+        .indexWhere((cat) => cat['categoryName'] == categoryName);
     if (index != -1 && !(recycle.categories[index]['isValidated'] ?? false)) {
       recycle.categories[index]['isValidated'] = true;
-      await _recycleRepo.updateRecycle(recycle); // Mettre à jour la base de données Firestore
+      await _recycleRepo
+          .updateRecycle(recycle); // Mettre à jour la base de données Firestore
       update();
     }
   }

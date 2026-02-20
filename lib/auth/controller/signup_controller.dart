@@ -1,8 +1,6 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:application/pages/login_page.dart';
 import 'package:application/repository/authentification_repository.dart';
 import 'package:application/repository/user_repository/user_repository.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -21,9 +19,7 @@ class SignupController extends GetxController {
   final phone = TextEditingController();
   RxList<UserModel> usersBySector = RxList<UserModel>();
 
-
   final userRepo = Get.put(UserRepository());
-  final _authRepo = Get.put(AuthentificationRepository());
 
   // Méthode pour vider les champs de texte
   void clearFields() {
@@ -41,14 +37,13 @@ class SignupController extends GetxController {
     String emailValue = email.text;
     String passwordValue = password.text;
 
-
     // Vérifier si l'email existe déjà
     bool emailExists = await userRepo.emailExists(emailValue);
 
     if (emailExists) {
       Get.snackbar("Erreur", "L'address email est déjà utiliser",
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.green.withOpacity(0.1),
+          backgroundColor: Colors.green.withValues(alpha: 0.1),
           colorText: Colors.green);
       return;
     }
@@ -62,9 +57,12 @@ class SignupController extends GetxController {
 
   // create user methode
   void signUserUp(String email, String password) {
-    String? error = AuthentificationRepository.instance.createUserWithEmailAndPassword(email, password) as String?;
+    String? error = AuthentificationRepository.instance
+        .createUserWithEmailAndPassword(email, password) as String?;
     if (error != null) {
-      Get.showSnackbar(GetSnackBar(message: error.toString(),));
+      Get.showSnackbar(GetSnackBar(
+        message: error.toString(),
+      ));
     }
   }
 
@@ -76,7 +74,7 @@ class SignupController extends GetxController {
     } catch (e) {
       Get.snackbar("Erreur", "Impossible de récupérer les utilisateurs.",
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.redAccent.withOpacity(0.1),
+          backgroundColor: Colors.redAccent.withValues(alpha: 0.1),
           colorText: Colors.red);
       return [];
     }

@@ -19,10 +19,7 @@ class _PlasticState extends State<Plastic> {
           width: width,
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                Color(0xFF81C784),
-                Colors.teal
-              ],
+              colors: [Color(0xFF81C784), Colors.teal],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -40,7 +37,8 @@ class _PlasticState extends State<Plastic> {
                     Row(
                       children: [
                         IconButton(
-                          icon: const Icon(Icons.arrow_back, color: Colors.white),
+                          icon:
+                              const Icon(Icons.arrow_back, color: Colors.white),
                           onPressed: () {
                             Navigator.pop(context);
                           },
@@ -59,7 +57,9 @@ class _PlasticState extends State<Plastic> {
                             ),
                           ),
                         ),
-                        SizedBox(width: 48), // Placeholder to balance the back button
+                        const SizedBox(
+                            width:
+                                48), // Placeholder to balance the back button
                       ],
                     ),
                     const SizedBox(height: 10),
@@ -76,7 +76,8 @@ class _PlasticState extends State<Plastic> {
                   ),
                 ),
                 width: width,
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 25),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

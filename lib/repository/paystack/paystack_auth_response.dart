@@ -1,30 +1,24 @@
-import 'package:application/repository/paystack/paystack_auth_response.dart';
-
-class PayStackAuthResponse{
-  final String authorization_url;
-  final String access_code;
+class PayStackAuthResponse {
+  final String authorizationUrl;
+  final String accessCode;
   final String reference;
-  
+
   PayStackAuthResponse(
-  {
-    required this.authorization_url,
-    required this.access_code,
-    required this.reference
-}
-      );
-  
+      {required this.authorizationUrl,
+      required this.accessCode,
+      required this.reference});
+
   factory PayStackAuthResponse.fromJson(Map<String, dynamic> json) {
     return PayStackAuthResponse(
-        authorization_url: json['authorization_url'],
-        access_code: json['access_code'],
-        reference: json['reference']
-    );
+        authorizationUrl: json['authorization_url'],
+        accessCode: json['access_code'],
+        reference: json['reference']);
   }
 
   Map<String, dynamic> toJson() {
-    return{
-      'authorization_url': authorization_url,
-      'access_code': access_code,
+    return {
+      'authorization_url': authorizationUrl,
+      'access_code': accessCode,
       'reference': reference
     };
   }

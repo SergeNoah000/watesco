@@ -8,10 +8,10 @@ class WasteStatsPage extends StatefulWidget {
   const WasteStatsPage({super.key});
 
   @override
-  _WasteStatsPageState createState() => _WasteStatsPageState();
+  WasteStatsPageState createState() => WasteStatsPageState();
 }
 
-class _WasteStatsPageState extends State<WasteStatsPage> {
+class WasteStatsPageState extends State<WasteStatsPage> {
   late Future<Map<String, Map<String, double>>> _wasteDataFuture;
   String? _selectedMonthYear;
   late List<String> _months;
@@ -27,7 +27,8 @@ class _WasteStatsPageState extends State<WasteStatsPage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xFF81C784),
-        title: const Text('Graph des déchets collectés',
+        title: const Text(
+          'Graph des déchets collectés',
           style: TextStyle(
             color: Colors.white,
           ),
@@ -73,7 +74,8 @@ class _WasteStatsPageState extends State<WasteStatsPage> {
                     padding: const EdgeInsets.all(16.0),
                     child: WasteChart(
                       wasteData: {
-                        _selectedMonthYear!: snapshot.data![_selectedMonthYear!]!,
+                        _selectedMonthYear!:
+                            snapshot.data![_selectedMonthYear!]!,
                       },
                     ),
                   ),

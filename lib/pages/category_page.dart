@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class CategoriePage extends StatefulWidget {
@@ -17,16 +16,10 @@ class _CategoriePageState extends State<CategoriePage> {
     "lib/assets/paper.jpeg"
   ];
 
-  List titles = [
-    "Plastique",
-    "Verre",
-    "Metal",
-    "Organique",
-    "Papier"
-  ];
+  List titles = ["Plastique", "Verre", "Metal", "Organique", "Papier"];
   @override
   Widget build(BuildContext context) {
-    var height, width;
+    double height, width;
     height = MediaQuery.of(context).size.height;
     width = MediaQuery.of(context).size.width;
     return Scaffold(
@@ -35,10 +28,7 @@ class _CategoriePageState extends State<CategoriePage> {
           width: width,
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                Color(0xFF81C784),
-                Colors.teal
-              ],
+              colors: [Color(0xFF81C784), Colors.teal],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -89,7 +79,8 @@ class _CategoriePageState extends State<CategoriePage> {
                   padding: const EdgeInsets.only(bottom: 210),
 
                   child: GridView.builder(
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       childAspectRatio: 1.1,
                       mainAxisSpacing: 25,
@@ -123,7 +114,8 @@ class _CategoriePageState extends State<CategoriePage> {
                           Navigator.pushNamed(context, route);
                         },
                         child: Container(
-                          margin: const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+                          margin: const EdgeInsets.symmetric(
+                              vertical: 0, horizontal: 20),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(20),
                             color: Colors.white,
@@ -138,22 +130,23 @@ class _CategoriePageState extends State<CategoriePage> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
-                              Image.asset(imgData[index],
+                              Image.asset(
+                                imgData[index],
                                 width: 100,
                               ),
-                              Text(titles[index],
+                              Text(
+                                titles[index],
                                 style: const TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
-                                ),)
+                                ),
+                              )
                             ],
                           ),
                         ),
                       );
-
                     },
                   ),
-
                 ),
               ),
             ],

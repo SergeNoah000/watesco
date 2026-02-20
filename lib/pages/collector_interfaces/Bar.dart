@@ -1,8 +1,6 @@
 import 'package:application/pages/collector_interfaces/dashboard_collector.dart';
-import 'package:application/pages/collector_interfaces/notification_collector.dart';
 import 'package:application/pages/map_page.dart';
 import 'package:application/pages/profile.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -20,7 +18,7 @@ class _BarCollectorState extends State<BarCollector> {
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: Obx(
-            () => BottomNavigationBar(
+        () => BottomNavigationBar(
           currentIndex: control.selectedIndex.value,
           onTap: (index) => control.selectedIndex.value = index,
           selectedItemColor: Colors.green,
@@ -32,21 +30,27 @@ class _BarCollectorState extends State<BarCollector> {
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.home_rounded,
-                color: control.selectedIndex.value == 0 ? const Color(0xFF81C784) : Colors.grey,
+                color: control.selectedIndex.value == 0
+                    ? const Color(0xFF81C784)
+                    : Colors.grey,
               ),
               label: '',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.location_pin,
-                color: control.selectedIndex.value == 1 ? const Color(0xFF81C784) : Colors.grey,
+                color: control.selectedIndex.value == 1
+                    ? const Color(0xFF81C784)
+                    : Colors.grey,
               ),
               label: '',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.person_rounded,
-                color: control.selectedIndex.value == 2 ? const Color(0xFF81C784) : Colors.grey,
+                color: control.selectedIndex.value == 2
+                    ? const Color(0xFF81C784)
+                    : Colors.grey,
               ),
               label: '',
             ),

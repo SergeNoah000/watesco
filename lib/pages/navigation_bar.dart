@@ -1,4 +1,3 @@
-import 'package:application/pages/admin/collect_statistique.dart';
 import 'package:application/pages/dashboard.dart';
 import 'package:application/pages/map_page.dart';
 import 'package:application/pages/notification.dart';
@@ -20,7 +19,7 @@ class _NavigationBarViewState extends State<NavigationBarView> {
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: Obx(
-            () => BottomNavigationBar(
+        () => BottomNavigationBar(
           currentIndex: control.selectedIndex.value,
           onTap: (index) => control.selectedIndex.value = index,
           selectedItemColor: Colors.green,
@@ -32,28 +31,36 @@ class _NavigationBarViewState extends State<NavigationBarView> {
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.home_rounded,
-                color: control.selectedIndex.value == 0 ? const Color(0xFF81C784) : Colors.grey,
+                color: control.selectedIndex.value == 0
+                    ? const Color(0xFF81C784)
+                    : Colors.grey,
               ),
               label: '',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.notification_important_rounded,
-                color: control.selectedIndex.value == 1 ? const Color(0xFF81C784) : Colors.grey,
+                color: control.selectedIndex.value == 1
+                    ? const Color(0xFF81C784)
+                    : Colors.grey,
               ),
               label: '',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.location_pin,
-                color: control.selectedIndex.value == 2 ? const Color(0xFF81C784) : Colors.grey,
+                color: control.selectedIndex.value == 2
+                    ? const Color(0xFF81C784)
+                    : Colors.grey,
               ),
               label: '',
             ),
             BottomNavigationBarItem(
               icon: Icon(
                 Icons.person_rounded,
-                color: control.selectedIndex.value == 3 ? const Color(0xFF81C784) : Colors.grey,
+                color: control.selectedIndex.value == 3
+                    ? const Color(0xFF81C784)
+                    : Colors.grey,
               ),
               label: '',
             ),

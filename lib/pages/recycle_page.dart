@@ -1,6 +1,5 @@
 import 'package:application/auth/controller/recycle_controller.dart';
 import 'package:application/auth/model/recycle_model.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -25,7 +24,8 @@ class _RecyclagePageState extends State<RecyclagePage> {
   List<CategoryInfo> selectedCategories = [
   ]; // Liste pour stocker les catégories sélectionnées
   double totalIncome = 0; // Prix total de toutes les catégories sélectionnées
-  CategoryInfo? currentCategory; // Catégorie actuellement sélectionnée pour la modification
+  CategoryInfo?
+      currentCategory; // Catégorie actuellement sélectionnée pour la modification
 
   final RecycleController controller = Get.put(RecycleController());
 
@@ -42,10 +42,11 @@ class _RecyclagePageState extends State<RecyclagePage> {
       appBar: AppBar(
         backgroundColor: const Color(0xFF81C784),
         elevation: 0,
-        title: const Text('Demande Pré collecte',
-        style: TextStyle(
-          color: Colors.white,
-        ),
+        title: const Text(
+          'Demande Pré collecte',
+          style: TextStyle(
+            color: Colors.white,
+          ),
         ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.white),
@@ -61,10 +62,7 @@ class _RecyclagePageState extends State<RecyclagePage> {
             children: [
               Container(
                 padding: const EdgeInsets.all(16.0),
-                width: MediaQuery
-                    .of(context)
-                    .size
-                    .width,
+                width: MediaQuery.of(context).size.width,
                 color: const Color(0xFF81C784),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,14 +171,20 @@ class _RecyclagePageState extends State<RecyclagePage> {
                     color: Colors.black,
                   ),
                   prefixIcon: const Icon(
-                      Icons.calendar_month_outlined, color: Color(0xFF81C784),),
+                    Icons.calendar_month_outlined,
+                    color: Color(0xFF81C784),
+                  ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
-                    borderSide: const BorderSide(color: Color(0xFF81C784),),
+                    borderSide: const BorderSide(
+                      color: Color(0xFF81C784),
+                    ),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
-                    borderSide: const BorderSide(color: Color(0xFF81C784),),
+                    borderSide: const BorderSide(
+                      color: Color(0xFF81C784),
+                    ),
                   ),
                 ),
                 onTap: () async {
@@ -192,8 +196,8 @@ class _RecyclagePageState extends State<RecyclagePage> {
                   );
 
                   if (datetime != null) {
-                    String formattedDate = DateFormat('yyyy-MM-dd').format(
-                        datetime);
+                    String formattedDate =
+                        DateFormat('yyyy-MM-dd').format(datetime);
                     controller.date.text = formattedDate;
                   }
                 },
@@ -211,14 +215,20 @@ class _RecyclagePageState extends State<RecyclagePage> {
                     color: Colors.black,
                   ),
                   prefixIcon: const Icon(
-                      Icons.access_time_outlined, color: Color(0xFF81C784),),
+                    Icons.access_time_outlined,
+                    color: Color(0xFF81C784),
+                  ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
-                    borderSide: const BorderSide(color: Color(0xFF81C784),),
+                    borderSide: const BorderSide(
+                      color: Color(0xFF81C784),
+                    ),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(15),
-                    borderSide: const BorderSide(color: Color(0xFF81C784),),
+                    borderSide: const BorderSide(
+                      color: Color(0xFF81C784),
+                    ),
                   ),
                 ),
                 onTap: () async {
@@ -226,7 +236,7 @@ class _RecyclagePageState extends State<RecyclagePage> {
                     context: context,
                     initialTime: TimeOfDay.now(),
                   );
-                  if (time != null) {
+                  if (time != null && context.mounted) {
                     controller.time.text = time.format(context);
                   }
                 },
@@ -236,10 +246,7 @@ class _RecyclagePageState extends State<RecyclagePage> {
                 padding: const EdgeInsets.all(16.0),
                 child: Container(
                   height: 55,
-                  width: MediaQuery
-                      .of(context)
-                      .size
-                      .width * .9,
+                  width: MediaQuery.of(context).size.width * .9,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     color: const Color(0xFF81C784),
@@ -283,7 +290,7 @@ class _RecyclagePageState extends State<RecyclagePage> {
       onPressed: () {
         setState(() {
           var existingCategory = selectedCategories.firstWhere(
-                (category) => category.categoryName == title,
+            (category) => category.categoryName == title,
             orElse: () => CategoryInfo(title, 0, 0),
           );
 
@@ -295,12 +302,12 @@ class _RecyclagePageState extends State<RecyclagePage> {
         });
       },
       style: ButtonStyle(
-        backgroundColor: MaterialStateProperty.all<Color>(Colors.white),
-        foregroundColor: MaterialStateProperty.all<Color>(Colors.black),
-        shadowColor: MaterialStateProperty.all<Color>(
-            Colors.black.withOpacity(0.3)),
-        elevation: MaterialStateProperty.all<double>(2),
-        shape: MaterialStateProperty.all<OutlinedBorder>(
+        backgroundColor: WidgetStateProperty.all<Color>(Colors.white),
+        foregroundColor: WidgetStateProperty.all<Color>(Colors.black),
+        shadowColor:
+            WidgetStateProperty.all<Color>(Colors.black.withValues(alpha: 0.3)),
+        elevation: WidgetStateProperty.all<double>(2),
+        shape: WidgetStateProperty.all<OutlinedBorder>(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
           ),

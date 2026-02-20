@@ -11,37 +11,36 @@ class UserRepository extends GetxController {
 
   // store user in FireStore
   createUser(UserModel user) async {
-    await _db.collection("Users").add(user.toJson()).whenComplete(
-          () =>
-          Get.snackbar("Success", "Votre compte à étè créer.",
+    await _db
+        .collection("Users")
+        .add(user.toJson())
+        .whenComplete(
+          () => Get.snackbar("Success", "Votre compte à étè créer.",
               snackPosition: SnackPosition.BOTTOM,
-              backgroundColor: Colors.green.withOpacity(0.1),
+              backgroundColor: Colors.green.withValues(alpha: 0.1),
               colorText: Colors.green),
-    )
+        )
         .catchError((error, stackTrace) {
       Get.snackbar("Erreur", "Recommencer",
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.redAccent.withOpacity(0.1),
+          backgroundColor: Colors.redAccent.withValues(alpha: 0.1),
           colorText: Colors.red);
-      print(error.toString());
+      throw error;
     });
   }
 
   // Vérifier si l'email existe déjà
   Future<bool> emailExists(String email) async {
-    final snapshot = await _db.collection("Users")
-        .where("Email", isEqualTo: email)
-        .get();
+    final snapshot =
+        await _db.collection("Users").where("Email", isEqualTo: email).get();
     return snapshot.docs.isNotEmpty;
   }
 
   ///Fetch all users or user details
   // Fetch user details by email
   Future<UserModel?> getUserDetails(String email) async {
-    final snapshot = await _db
-        .collection("Users")
-        .where("Email", isEqualTo: email)
-        .get();
+    final snapshot =
+        await _db.collection("Users").where("Email", isEqualTo: email).get();
     if (snapshot.docs.isNotEmpty) {
       final userData = UserModel.fromSnapshot(snapshot.docs.first);
       return userData;
@@ -53,32 +52,37 @@ class UserRepository extends GetxController {
   // Function to retrieve data of users
   Future<List<UserModel>> allUser() async {
     final snapshot = await _db.collection("Users").get();
-    final userData = snapshot.docs.map((e) => UserModel.fromSnapshot(e))
-        .toList();
+    final userData =
+        snapshot.docs.map((e) => UserModel.fromSnapshot(e)).toList();
     return userData;
   }
 
 // Function to retrieve data of particular users using their sectors
   Future<List<UserModel>> getUsersBySector(String sector) async {
-    final snapshot = await _db.collection("Users").where("Secteur", isEqualTo: sector).get();
-    final userData = snapshot.docs.map((e) => UserModel.fromSnapshot(e)).toList();
+    final snapshot =
+        await _db.collection("Users").where("Secteur", isEqualTo: sector).get();
+    final userData =
+        snapshot.docs.map((e) => UserModel.fromSnapshot(e)).toList();
     return userData;
   }
 
   // Update user informations
   Future<void> updateUserRecord(UserModel user) async {
-    await _db.collection("Users").doc(user.id).update(user.toJson())
-        .whenComplete(() =>
-        Get.snackbar("Success", "Votre profil a été mis à jour.",
+    await _db
+        .collection("Users")
+        .doc(user.id)
+        .update(user.toJson())
+        .whenComplete(() => Get.snackbar(
+            "Success", "Votre profil a été mis à jour.",
             snackPosition: SnackPosition.BOTTOM,
-            backgroundColor: Colors.green.withOpacity(0.1),
+            backgroundColor: Colors.green.withValues(alpha: 0.1),
             colorText: Colors.green))
         .catchError((error, stackTrace) {
       Get.snackbar("Erreur", "Échec de la mise à jour du profil.",
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.redAccent.withOpacity(0.1),
+          backgroundColor: Colors.redAccent.withValues(alpha: 0.1),
           colorText: Colors.red);
-      print(error.toString());
+      debugPrint(error.toString());
     });
   }
 }

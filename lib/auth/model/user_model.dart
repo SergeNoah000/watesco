@@ -1,5 +1,3 @@
-
-import 'package:application/auth/model/user_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class UserModel {
@@ -23,29 +21,30 @@ class UserModel {
     required this.password,
   });
 
-  toJson(){
+  toJson() {
     return {
       "Nom": name,
       "Prenom": surname,
       "Email": email,
       "Address": address,
       "Numero de Telephone": phone,
-      "Secteur" : sector,
+      "Secteur": sector,
       "Mot de passe": password,
     };
   }
+
   /// Map user fetched from firebase to UserModel
-  factory UserModel.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> document) {
+  factory UserModel.fromSnapshot(
+      DocumentSnapshot<Map<String, dynamic>> document) {
     final data = document.data()!;
     return UserModel(
-      id: document.id,
-      name: data["Nom"],
-      surname: data["Prenom"],
-      email: data["Email"],
-      address: data["Address"],
-      phone: data["Numero de Telephone"],
-      sector: data["Secteur"],
-      password: data["Mot de passe"]
-    );
+        id: document.id,
+        name: data["Nom"],
+        surname: data["Prenom"],
+        email: data["Email"],
+        address: data["Address"],
+        phone: data["Numero de Telephone"],
+        sector: data["Secteur"],
+        password: data["Mot de passe"]);
   }
 }

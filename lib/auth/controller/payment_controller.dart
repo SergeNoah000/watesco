@@ -1,6 +1,5 @@
 import 'package:application/auth/model/payment_model.dart';
 import 'package:application/repository/payment_repository/payment_repository.dart';
-import 'package:application/pages/tranformer_interface/notification_transformer.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
@@ -26,7 +25,7 @@ class PaymentController extends GetxController {
     } catch (e) {
       Get.snackbar("Erreur", e.toString(),
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.redAccent.withOpacity(0.1),
+          backgroundColor: Colors.redAccent.withValues(alpha: 0.1),
           colorText: Colors.red);
     }
   }

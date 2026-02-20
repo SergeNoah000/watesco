@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:application/auth/model/collecte_model.dart';
 import 'package:application/pages/collecte_page.dart';
 import 'package:application/repository/authentification_repository.dart';
@@ -8,7 +6,7 @@ import 'package:application/repository/user_repository/user_repository.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
 class CollectController extends GetxController {
   static CollectController get instance => Get.find();
 
@@ -32,8 +30,8 @@ class CollectController extends GetxController {
   void onInit() {
     super.onInit();
     // Écoute les changements d'état de connexion
-        // Charge les données utilisateur lors de la connexion
-        _loadUserAddress();
+    // Charge les données utilisateur lors de la connexion
+    _loadUserAddress();
   }
 
   // Fetch user address from Firestore
@@ -69,7 +67,6 @@ class CollectController extends GetxController {
     await _loadUserAddress();
   }
 
-
   // sign up methode
   Future<void> createCollect(CollectModel dirt) async {
     // Assurez-vous que l'adresse de l'utilisateur est assignée à la collecte
@@ -91,7 +88,8 @@ class CollectController extends GetxController {
     for (var collect in collects) {
       if (collect.date != null) {
         DateTime date = DateFormat('yyyy-MM-dd').parse(collect.date!);
-        String monthYear = DateFormat('MMM yyyy').format(date); // Group by month and year
+        String monthYear =
+            DateFormat('MMM yyyy').format(date); // Group by month and year
 
         if (!aggregatedData.containsKey(monthYear)) {
           aggregatedData[monthYear] = {
@@ -105,19 +103,24 @@ class CollectController extends GetxController {
 
         // Ensure all values are non-null and of type double
         aggregatedData[monthYear]!['Plastic'] =
-            (aggregatedData[monthYear]!['Plastic'] ?? 0.0) + (collect.plastic ?? 0.0);
+            (aggregatedData[monthYear]!['Plastic'] ?? 0.0) +
+                (collect.plastic ?? 0.0);
         aggregatedData[monthYear]!['Glass'] =
-            (aggregatedData[monthYear]!['Glass'] ?? 0.0) + (collect.glass ?? 0.0);
+            (aggregatedData[monthYear]!['Glass'] ?? 0.0) +
+                (collect.glass ?? 0.0);
         aggregatedData[monthYear]!['Metal'] =
-            (aggregatedData[monthYear]!['Metal'] ?? 0.0) + (collect.metal ?? 0.0);
+            (aggregatedData[monthYear]!['Metal'] ?? 0.0) +
+                (collect.metal ?? 0.0);
         aggregatedData[monthYear]!['Organic'] =
-            (aggregatedData[monthYear]!['Organic'] ?? 0.0) + (collect.organic ?? 0.0);
+            (aggregatedData[monthYear]!['Organic'] ?? 0.0) +
+                (collect.organic ?? 0.0);
         aggregatedData[monthYear]!['Paper'] =
-            (aggregatedData[monthYear]!['Paper'] ?? 0.0) + (collect.paper ?? 0.0);
+            (aggregatedData[monthYear]!['Paper'] ?? 0.0) +
+                (collect.paper ?? 0.0);
       }
     }
 
-    print("Aggregated Data: $aggregatedData");
+    debugPrint("Aggregated Data: $aggregatedData");
     return aggregatedData;
   }
 }

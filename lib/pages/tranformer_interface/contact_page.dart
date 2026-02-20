@@ -1,4 +1,3 @@
-import 'package:application/auth/controller/profile_controller.dart';
 import 'package:application/auth/controller/signup_controller.dart';
 import 'package:application/auth/model/user_model.dart';
 import 'package:application/pages/tranformer_interface/nav_bar.dart';
@@ -60,11 +59,13 @@ class _ContactPageState extends State<ContactPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Row(
                                       children: [
-                                        const Icon(Icons.person_3_outlined, color: Color(0xFF81C784)),
+                                        const Icon(Icons.person_3_outlined,
+                                            color: Color(0xFF81C784)),
                                         const SizedBox(width: 8),
                                         Text(
                                           user.name ?? '',
@@ -84,10 +85,12 @@ class _ContactPageState extends State<ContactPage> {
                                     ),
                                   ],
                                 ),
-                                const Divider(height: 20, color: Color(0xFF81C784)),
+                                const Divider(
+                                    height: 20, color: Color(0xFF81C784)),
                                 Row(
                                   children: [
-                                    const Icon(Icons.email, color: Color(0xFF81C784)),
+                                    const Icon(Icons.email,
+                                        color: Color(0xFF81C784)),
                                     const SizedBox(width: 8),
                                     Text(
                                       user.email ?? '',
@@ -98,7 +101,8 @@ class _ContactPageState extends State<ContactPage> {
                                 const SizedBox(height: 10),
                                 Row(
                                   children: [
-                                    const Icon(Icons.pin_drop_outlined, color: Color(0xFF81C784)),
+                                    const Icon(Icons.pin_drop_outlined,
+                                        color: Color(0xFF81C784)),
                                     const SizedBox(width: 8),
                                     Text(
                                       user.address ?? '',
@@ -109,7 +113,8 @@ class _ContactPageState extends State<ContactPage> {
                                 const SizedBox(height: 10),
                                 Row(
                                   children: [
-                                    const Icon(Icons.phone, color: Color(0xFF81C784)),
+                                    const Icon(Icons.phone,
+                                        color: Color(0xFF81C784)),
                                     const SizedBox(width: 8),
                                     Text(
                                       user.phone ?? '',

@@ -7,10 +7,10 @@ class RecycleWasteChart extends StatelessWidget {
   final String selectedYear;
 
   const RecycleWasteChart({
-    Key? key,
+    super.key,
     required this.selectedMonth,
     required this.selectedYear,
-  }) : super(key: key);
+  }) : super();
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,9 @@ class RecycleWasteChart extends StatelessWidget {
         } else if (snapshot.hasError) {
           return Center(child: Text('Error: ${snapshot.error}'));
         } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-          return const Center(child: Text('Aucune donnée validée trouvée', style: TextStyle(color: Colors.red, fontSize: 16)));
+          return const Center(
+              child: Text('Aucune donnée validée trouvée',
+                  style: TextStyle(color: Colors.red, fontSize: 16)));
         } else {
           Map<String, Map<String, double>> wasteData = snapshot.data!;
           String selectedMonthYear = '$selectedMonth $selectedYear';
@@ -66,7 +68,8 @@ class RecycleWasteChart extends StatelessWidget {
                   color: entry.value,
                 ),
                 const SizedBox(width: 8),
-                Text('${entry.key}: ${selectedData[entry.key]?.toStringAsFixed(2) ?? '0'} kg'),
+                Text(
+                    '${entry.key}: ${selectedData[entry.key]?.toStringAsFixed(2) ?? '0'} kg'),
               ],
             );
           }).toList();
@@ -76,7 +79,7 @@ class RecycleWasteChart extends StatelessWidget {
             children: [
               Expanded(
                 child: Container(
-                  color: Colors.white,  // Fond clair pour le graphique
+                  color: Colors.white, // Fond clair pour le graphique
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: BarChart(
@@ -88,7 +91,9 @@ class RecycleWasteChart extends StatelessWidget {
                             sideTitles: SideTitles(
                               showTitles: true,
                               getTitlesWidget: (value, meta) {
-                                return Text(value.toString(), style: const TextStyle(color: Colors.black, fontSize: 10));
+                                return Text(value.toString(),
+                                    style: const TextStyle(
+                                        color: Colors.black, fontSize: 10));
                               },
                             ),
                           ),
@@ -98,7 +103,9 @@ class RecycleWasteChart extends StatelessWidget {
                               getTitlesWidget: (value, meta) {
                                 int index = value.toInt();
                                 return index < selectedData.keys.length
-                                    ? Text(selectedData.keys.elementAt(index), style: const TextStyle(color: Colors.black, fontSize: 10))
+                                    ? Text(selectedData.keys.elementAt(index),
+                                        style: const TextStyle(
+                                            color: Colors.black, fontSize: 10))
                                     : const Text('');
                               },
                             ),

@@ -7,10 +7,10 @@ class PaymentFormPage extends StatefulWidget {
   const PaymentFormPage({super.key});
 
   @override
-  _PaymentFormPageState createState() => _PaymentFormPageState();
+  PaymentFormPageState createState() => PaymentFormPageState();
 }
 
-class _PaymentFormPageState extends State<PaymentFormPage> {
+class PaymentFormPageState extends State<PaymentFormPage> {
   String selectedPaymentMethod = 'Orange Money';
   final _formKey = GlobalKey<FormState>();
 
@@ -44,7 +44,7 @@ class _PaymentFormPageState extends State<PaymentFormPage> {
                   labelText: 'Mode de paiement',
                   border: OutlineInputBorder(),
                 ),
-                value: selectedPaymentMethod,
+                initialValue: selectedPaymentMethod,
                 items: const [
                   DropdownMenuItem(
                     value: 'Orange Money',

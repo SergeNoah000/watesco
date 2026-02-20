@@ -1,5 +1,4 @@
 import 'package:application/auth/controller/notification_controller.dart';
-import 'package:application/auth/model/collecte_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,11 +15,13 @@ class BonusPage extends StatelessWidget {
         title: Center(
           child: Text(
             "Precollecte Valider",
-            style: Theme.of(context).textTheme.headline4!.copyWith(color: Colors.white),
+            style: Theme.of(context)
+                .textTheme
+                .headlineMedium!
+                .copyWith(color: Colors.white),
           ),
         ),
       ),
-
     );
   }
 }

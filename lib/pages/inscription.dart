@@ -35,7 +35,7 @@ class _InscriptionState extends State<Inscription> {
     return Scaffold(
         appBar: PreferredSize(
           preferredSize: const Size.fromHeight(10),
-          child : AppBar(
+          child: AppBar(
             backgroundColor: const Color(0xFF81C784),
           ),
         ),
@@ -43,259 +43,270 @@ class _InscriptionState extends State<Inscription> {
           child: SingleChildScrollView(
             child: Padding(
                 padding: const EdgeInsets.all(10.0),
-                child : Form(
+                child: Form(
                     key: _formKey,
-                    child: Column(
+                    child: Column(children: [
+                      // logo
+                      Image.asset(
+                        "lib/assets/signup.jpg",
+                        width: 200,
+                      ),
+                      const SizedBox(
+                        height: 15,
+                      ),
+
+                      //text
+                      const Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          // logo
-                          Image.asset(
-                            "lib/assets/signup.jpg",
-                            width: 200,
+                          Text("Bienvenue",
+                              style: TextStyle(
+                                color: Color(0xFF81C784),
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              )),
+                        ],
+                      ),
+
+                      // name field
+                      Container(
+                        margin: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: Colors.grey.shade100,
+                        ),
+                        child: TextFormField(
+                          controller: controller.name,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return "Entrez votre nom";
+                            }
+                            return null;
+                          },
+                          decoration: const InputDecoration(
+                            //icon: Icon(Icons.person),
+                            prefixIcon: Icon(Icons.person_outline_outlined),
+                            border: InputBorder.none,
+                            hintText: "Nom",
                           ),
-                          const SizedBox(height: 15,
+                        ),
+                      ),
+
+                      //surname
+                      Container(
+                        margin: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: Colors.grey.shade100,
+                        ),
+                        child: TextFormField(
+                          controller: controller.surname,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return "Entrez votre Prenom";
+                            }
+                            return null;
+                          },
+                          decoration: const InputDecoration(
+                            //icon: Icon(Icons.person),
+                            prefixIcon: Icon(Icons.person_outline_outlined),
+                            border: InputBorder.none,
+                            hintText: "Prenom",
                           ),
+                        ),
+                      ),
 
-                          //text
-                          const Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Text("Bienvenue",
-                                  style: TextStyle(
-                                    color: Color(0xFF81C784),
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
-                                  )),
+                      // Email field
+                      Container(
+                        margin: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: Colors.grey.shade100,
+                        ),
+                        child: TextFormField(
+                          controller: controller.email,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return "Entrez l'address mail";
+                            }
+                            final emailRegExp =
+                                RegExp(r'^[\w\.-]+@[\w\.-]+\.[\w]{2,4}$');
 
-                            ],
+                            if (!emailRegExp.hasMatch(value)) {
+                              return 'Invalid email address';
+                            }
+                            return null;
+                          },
+                          decoration: const InputDecoration(
+                            //icon: Icon(Icons.mail),
+                            prefixIcon: Icon(Icons.mail_outline_outlined),
+                            border: InputBorder.none,
+                            hintText: "Email",
                           ),
+                        ),
+                      ),
 
-                          // name field
-                          Container(
-                            margin: const EdgeInsets.all(8),
-                            padding:
-                            const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: Colors.grey.shade100,
-                            ),
-                            child: TextFormField(
-                              controller : controller.name,
-                              validator: (value) {
-                                if(value!.isEmpty){
-                                  return "Entrez votre nom";
-                                }
-                                return null;
-                              },
-                              decoration: const InputDecoration(
-                                //icon: Icon(Icons.person),
-                                prefixIcon: Icon(Icons.person_outline_outlined),
-                                border: InputBorder.none,
-                                hintText: "Nom",
-                              ),
-                            ),
+                      //location
+                      Container(
+                        margin: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: Colors.grey.shade100,
+                        ),
+                        child: TextFormField(
+                          controller: controller.address,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return "Entrez la localisation";
+                            }
+                            return null;
+                          },
+                          decoration: const InputDecoration(
+                            //icon: Icon(Icons.person),
+                            prefixIcon: Icon(Icons.location_city_outlined),
+                            border: InputBorder.none,
+                            hintText: "Localisation",
                           ),
+                        ),
+                      ),
 
-                          //surname
-                          Container(
-                            margin: const EdgeInsets.all(8),
-                            padding:
-                            const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: Colors.grey.shade100,
-                            ),
-                            child: TextFormField(
-                              controller : controller.surname,
-                              validator: (value) {
-                                if(value!.isEmpty){
-                                  return "Entrez votre Prenom";
-                                }
-                                return null;
-                              },
-                              decoration: const InputDecoration(
-                                //icon: Icon(Icons.person),
-                                prefixIcon: Icon(Icons.person_outline_outlined),
-                                border: InputBorder.none,
-                                hintText: "Prenom",
-                              ),
-                            ),
+                      //phone
+                      Container(
+                        margin: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: Colors.grey.shade100,
+                        ),
+                        child: IntlPhoneField(
+                          controller: controller.phone,
+                          decoration: const InputDecoration(
+                            //icon: Icon(Icons.person),
+                            prefixIcon: Icon(Icons.phone),
+                            border: InputBorder.none,
+                            hintText: "Telephone",
                           ),
+                        ),
+                      ),
 
-                          // Email field
-                          Container(
-                            margin: const EdgeInsets.all(8),
-                            padding:
-                            const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: Colors.grey.shade100,
-                            ),
-                            child: TextFormField(
-                              controller : controller.email,
-                              validator: (value) {
-                                if(value!.isEmpty){
-                                  return "Entrez l'address mail";
-                                }
-                                final emailRegExp = RegExp(r'^[\w\.-]+@[\w\.-]+\.[\w]{2,4}$');
-
-                                if(!emailRegExp.hasMatch(value)){
-                                  return'Invalid email address';
-                                }
-                                return null;
-                              },
-                              decoration: const InputDecoration(
-                                //icon: Icon(Icons.mail),
-                                prefixIcon: Icon(Icons.mail_outline_outlined),
-                                border: InputBorder.none,
-                                hintText: "Email",
-                              ),
-                            ),
-                          ),
-
-                          //location
-                          Container(
-                            margin: const EdgeInsets.all(8),
-                            padding:
-                            const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: Colors.grey.shade100,
-                            ),
-                            child: TextFormField(
-                              controller : controller.address,
-                              validator: (value) {
-                                if(value!.isEmpty){
-                                  return "Entrez la localisation";
-                                }
-                                return null;
-                              },
-                              decoration: const InputDecoration(
-                                //icon: Icon(Icons.person),
-                                prefixIcon: Icon(Icons.location_city_outlined),
-                                border: InputBorder.none,
-                                hintText: "Localisation",
-                              ),
-                            ),
-                          ),
-
-                          //phone
-                          Container(
-                            margin: const EdgeInsets.all(8),
-                            padding:
-                            const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: Colors.grey.shade100,
-                            ),
-                            child: IntlPhoneField(
-                            controller : controller.phone,
-                              decoration: const InputDecoration(
-                                //icon: Icon(Icons.person),
-                                prefixIcon: Icon(Icons.phone),
-                                border: InputBorder.none,
-                                hintText: "Telephone",
-                              ),
-                            ),
-                          ),
-
-                          //secteur
-                          Container(
-                            margin: const EdgeInsets.all(8),
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: Colors.grey.shade100,
-                            ),
-                            child :Obx(
-                                  () => DropdownButtonFormField<String>(
-                                value: controller.sector.value.isNotEmpty ? controller.sector.value : null,
-                                items: secteurs.map((String secteur) {
-                                  return DropdownMenuItem<String>(
-                                    value: secteur,
-                                    child: Text(secteur),
-                                  );
-                                }).toList(),
-                                onChanged: (String? newValue) {
-                                  if (newValue != null) {
-                                    controller.sector.value = newValue;
-                                  }
-                                },
-                                validator: (value) {
-                                  if (value == null || value.isEmpty) {
-                                    return 'Veuillez sélectionner un secteur';
-                                  }
-                                  return null;
-                                },
-                                decoration: const InputDecoration(
-                                  prefixIcon: Icon(Icons.home_outlined),
-                                  border: InputBorder.none,
-                                  hintText: 'Sélectionnez un secteur',
-                                ),
-                              ),
+                      //secteur
+                      Container(
+                        margin: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: Colors.grey.shade100,
+                        ),
+                        child: Obx(
+                          () => DropdownButtonFormField<String>(
+                            initialValue: controller.sector.value.isNotEmpty
+                                ? controller.sector.value
+                                : null,
+                            items: secteurs.map((String secteur) {
+                              return DropdownMenuItem<String>(
+                                value: secteur,
+                                child: Text(secteur),
+                              );
+                            }).toList(),
+                            onChanged: (String? newValue) {
+                              if (newValue != null) {
+                                controller.sector.value = newValue;
+                              }
+                            },
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Veuillez sélectionner un secteur';
+                              }
+                              return null;
+                            },
+                            decoration: const InputDecoration(
+                              prefixIcon: Icon(Icons.home_outlined),
+                              border: InputBorder.none,
+                              hintText: 'Sélectionnez un secteur',
                             ),
                           ),
+                        ),
+                      ),
 
-                          // Password field
-                          Obx(
-                                () => Container(
-                              margin: const EdgeInsets.all(8),
-                              padding:
-                              const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                color: Colors.grey.shade100,
-                              ),
-                              child: TextFormField(
-                                controller : controller.password,
-                                validator: (value) {
-                                  if(value!.isEmpty){
-                                    return "Entrez le mot de passe";
-                                  }
-                                  if (value.length < 10) {
-                                    return 'le mot de passe doit contenir 10 lettre';
-                                  }
-                                  if (!value.contains(RegExp(r'[A-Z]'))){
-                                    return 'Le mot de passe doit contenir au moin une majiscule';
-                                  }
-                                  if (!value.contains(RegExp(r'[0-9]'))){
-                                    return 'Le mot de passe doit contenir au moins un chiffre';
-                                  }
-                                  if(!value.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))){
-                                    return 'Le mot de passe doit contenir au moins un caractere special';
-                                  }
-                                  return null;
-                                },
-                                obscureText: controller.hidePassword.value,
-                                decoration: InputDecoration(
-                                  //icon: Icon(Icons.lock),
-                                  prefixIcon: const Icon(Icons.lock_outlined),
-                                  border: InputBorder.none,
-                                  hintText: "Mot de passe",
-                                  suffixIcon: Obx(
-                                        () => IconButton(
-                                      onPressed: () => controller.hidePassword.value = !controller.hidePassword.value,
-                                      icon: Icon(
-                                        controller.hidePassword.value ? Icons.visibility_off : Icons.visibility,
-                                      ),
-                                    ),
+                      // Password field
+                      Obx(
+                        () => Container(
+                          margin: const EdgeInsets.all(8),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 8),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            color: Colors.grey.shade100,
+                          ),
+                          child: TextFormField(
+                            controller: controller.password,
+                            validator: (value) {
+                              if (value!.isEmpty) {
+                                return "Entrez le mot de passe";
+                              }
+                              if (value.length < 10) {
+                                return 'le mot de passe doit contenir 10 lettre';
+                              }
+                              if (!value.contains(RegExp(r'[A-Z]'))) {
+                                return 'Le mot de passe doit contenir au moin une majiscule';
+                              }
+                              if (!value.contains(RegExp(r'[0-9]'))) {
+                                return 'Le mot de passe doit contenir au moins un chiffre';
+                              }
+                              if (!value.contains(
+                                  RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) {
+                                return 'Le mot de passe doit contenir au moins un caractere special';
+                              }
+                              return null;
+                            },
+                            obscureText: controller.hidePassword.value,
+                            decoration: InputDecoration(
+                              //icon: Icon(Icons.lock),
+                              prefixIcon: const Icon(Icons.lock_outlined),
+                              border: InputBorder.none,
+                              hintText: "Mot de passe",
+                              suffixIcon: Obx(
+                                () => IconButton(
+                                  onPressed: () => controller.hidePassword
+                                      .value = !controller.hidePassword.value,
+                                  icon: Icon(
+                                    controller.hidePassword.value
+                                        ? Icons.visibility_off
+                                        : Icons.visibility,
                                   ),
                                 ),
                               ),
                             ),
                           ),
+                        ),
+                      ),
 
-                          // Confirm field
+                      // Confirm field
 
-                          const SizedBox(height: 10,),
-                          //Login botton
-                          Container(
-                            height: 55,
-                            width: MediaQuery.of(context).size.width * .9,
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                color: const Color(0xFF81C784),),
-                            child: TextButton(onPressed: () {
-                              if (_formKey.currentState!.validate()){
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      //Login botton
+                      Container(
+                        height: 55,
+                        width: MediaQuery.of(context).size.width * .9,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: const Color(0xFF81C784),
+                        ),
+                        child: TextButton(
+                            onPressed: () {
+                              if (_formKey.currentState!.validate()) {
                                 final user = UserModel(
                                     name: controller.name.text.trim(),
                                     surname: controller.surname.text.trim(),
@@ -309,36 +320,35 @@ class _InscriptionState extends State<Inscription> {
                                 SignupController.instance.createUser(user);
                               }
                             },
-                                child: const Text(
-                                  "INSCRIPTION",
-                                  style: TextStyle(color: Colors.white),
-                                )),
-                          ),
+                            child: const Text(
+                              "INSCRIPTION",
+                              style: TextStyle(color: Colors.white),
+                            )),
+                      ),
 
-                          //Sign up button
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              const Text("Vous avez déjà un compte ?"),
-                              TextButton(onPressed: () {
+                      //Sign up button
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          const Text("Vous avez déjà un compte ?"),
+                          TextButton(
+                              onPressed: () {
                                 // Navigation to sign up
                                 Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                        builder: (context) => const LoginPage()));
+                                        builder: (context) =>
+                                            const LoginPage()));
                               },
-                                  child: const Text("Connexion",
-                                      style: TextStyle(color: Color(0xFF81C784))))
-                            ],
-                          ),
-                          const SizedBox(height: 10,),
-
-                        ]
-                    )
-                )
-            ),
+                              child: const Text("Connexion",
+                                  style: TextStyle(color: Color(0xFF81C784))))
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                    ]))),
           ),
-        )
-    );
+        ));
   }
 }

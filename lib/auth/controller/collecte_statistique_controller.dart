@@ -22,9 +22,9 @@ class WasteChart extends StatelessWidget {
 
     // Calculer les quantités totales pour chaque type de déchet
     Map<String, double> totalWasteQuantities = {};
-    wasteColors.keys.forEach((type) {
+    for (final type in wasteColors.keys) {
       totalWasteQuantities[type] = 0.0;
-    });
+    }
 
     // Construire les barres du graphique
     for (int i = 0; i < months.length; i++) {
@@ -36,7 +36,8 @@ class WasteChart extends StatelessWidget {
         if (monthData.containsKey(type)) {
           double value = monthData[type]!;
           barRods.add(BarChartRodData(toY: value, color: color));
-          totalWasteQuantities[type] = (totalWasteQuantities[type] ?? 0) + value;
+          totalWasteQuantities[type] =
+              (totalWasteQuantities[type] ?? 0) + value;
         }
       });
 
@@ -58,7 +59,8 @@ class WasteChart extends StatelessWidget {
             color: entry.value,
           ),
           const SizedBox(width: 8),
-          Text('${entry.key}: ${totalWasteQuantities[entry.key]!.toStringAsFixed(2)} kg'),
+          Text(
+              '${entry.key}: ${totalWasteQuantities[entry.key]!.toStringAsFixed(2)} kg'),
         ],
       );
     }).toList();
@@ -76,7 +78,9 @@ class WasteChart extends StatelessWidget {
                   sideTitles: SideTitles(
                     showTitles: true,
                     getTitlesWidget: (value, meta) {
-                      return Text(value.toString(), style: const TextStyle(color: Colors.black, fontSize: 10));
+                      return Text(value.toString(),
+                          style: const TextStyle(
+                              color: Colors.black, fontSize: 10));
                     },
                   ),
                 ),
@@ -86,7 +90,9 @@ class WasteChart extends StatelessWidget {
                     getTitlesWidget: (value, meta) {
                       int index = value.toInt();
                       return index < months.length
-                          ? Text(months[index], style: const TextStyle(color: Colors.black, fontSize: 10))
+                          ? Text(months[index],
+                              style: const TextStyle(
+                                  color: Colors.black, fontSize: 10))
                           : const Text('');
                     },
                   ),

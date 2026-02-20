@@ -9,7 +9,7 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 
 class MapPage extends StatefulWidget {
-  const MapPage({Key? key}) : super(key: key);
+  const MapPage({super.key});
 
   @override
   State<MapPage> createState() => _MapPageState();
@@ -26,18 +26,17 @@ class _MapPageState extends State<MapPage> {
     try {
       return await locationFromAddress(address);
     } catch (e) {
-      print("Error: $e");
+      debugPrint("Error: $e");
       return [];
     }
   }
 
   Future<void> _fetchAddresses() async {
     final QuerySnapshot<Map<String, dynamic>> usersSnapshot =
-    await FirebaseFirestore.instance.collection('Users').get();
+        await FirebaseFirestore.instance.collection('Users').get();
 
-    final List<UserModel> users = usersSnapshot.docs
-        .map((doc) => UserModel.fromSnapshot(doc))
-        .toList();
+    final List<UserModel> users =
+        usersSnapshot.docs.map((doc) => UserModel.fromSnapshot(doc)).toList();
 
     final List<Location> locations = [];
 
@@ -45,11 +44,12 @@ class _MapPageState extends State<MapPage> {
       final address = user.address;
 
       try {
-        final List<Location> locationResults = await locationFromAddress(address!);
+        final List<Location> locationResults =
+            await locationFromAddress(address!);
         final Location location = locationResults.first;
         locations.add(location);
       } catch (e) {
-        print('Error geocoding address: $e');
+        debugPrint('Error geocoding address: $e');
       }
     }
 
@@ -90,8 +90,9 @@ class _MapPageState extends State<MapPage> {
                         foregroundColor: Colors.white,
                         backgroundColor: Colors.green,
                       ),
-                      child: const Text('Close',)
-                  ),
+                      child: const Text(
+                        'Close',
+                      )),
                 ],
               ),
             );
@@ -109,13 +110,12 @@ class _MapPageState extends State<MapPage> {
     });
   }
 
-
-
   @override
   void initState() {
     super.initState();
     _fetchAddresses();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -139,20 +139,32 @@ class _MapPageState extends State<MapPage> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                myInput(controller: start, hint: 'Entrez votre position (Quartier, ville)'),
-                const SizedBox(height: 15,),
-                myInput(controller: end, hint: 'Entrez où vous voulez aller (Quartier, ville)'),
-                const SizedBox(height: 15,),
+                MyInput(
+                    controller: start,
+                    hint: 'Entrez votre position (Quartier, ville)'),
+                const SizedBox(
+                  height: 15,
+                ),
+                MyInput(
+                    controller: end,
+                    hint: 'Entrez où vous voulez aller (Quartier, ville)'),
+                const SizedBox(
+                  height: 15,
+                ),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF81C784)),
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF81C784)),
                   onPressed: () async {
-                    List<Location> startLocations = await getLocationFromAddress(start.text);
-                    List<Location> endLocations = await getLocationFromAddress(end.text);
+                    List<Location> startLocations =
+                        await getLocationFromAddress(start.text);
+                    List<Location> endLocations =
+                        await getLocationFromAddress(end.text);
 
                     if (startLocations.isEmpty || endLocations.isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Could not find location for the provided address.'))
-                      );
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                          content: Text(
+                              'Could not find location for the provided address.')));
                       return;
                     }
 
@@ -167,26 +179,32 @@ class _MapPageState extends State<MapPage> {
                     var url = Uri.parse(
                         'http://router.project-osrm.org/route/v1/driving/$v2,$v1;$v4,$v3?steps=true&annotations=true&geometries=geojson&overview=full');
                     var response = await http.get(url);
-                    print(response.body);
+                    debugPrint(response.body);
                     setState(() {
                       routpoints = [];
-                      var ruter = jsonDecode(response.body)['routes'][0]['geometry']['coordinates'];
+                      var ruter = jsonDecode(response.body)['routes'][0]
+                          ['geometry']['coordinates'];
                       for (int i = 0; i < ruter.length; i++) {
                         var reep = ruter[i].toString();
                         reep = reep.replaceAll("[", "");
                         reep = reep.replaceAll("]", "");
                         var lat1 = reep.split(',');
                         var long1 = reep.split(",");
-                        routpoints.add(LatLng(double.parse(lat1[1]), double.parse(long1[0])));
+                        routpoints.add(LatLng(
+                            double.parse(lat1[1]), double.parse(long1[0])));
                       }
                       isVisible = true;
-                      print(routpoints);
+                      debugPrint(routpoints.toString());
                     });
                   },
-                  child: const Text('Recherche',
-                    style: TextStyle(color: Colors.white),),
+                  child: const Text(
+                    'Recherche',
+                    style: TextStyle(color: Colors.white),
+                  ),
                 ),
-                const SizedBox(height: 10,),
+                const SizedBox(
+                  height: 10,
+                ),
                 SizedBox(
                   height: 500,
                   width: 400,
@@ -194,12 +212,15 @@ class _MapPageState extends State<MapPage> {
                     visible: isVisible,
                     child: FlutterMap(
                       options: MapOptions(
-                        initialCenter: routpoints.isNotEmpty ? routpoints[0] : const LatLng(52.05884, -1.345583),
+                        initialCenter: routpoints.isNotEmpty
+                            ? routpoints[0]
+                            : const LatLng(52.05884, -1.345583),
                         initialZoom: 15,
                       ),
                       children: [
                         TileLayer(
-                          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                          urlTemplate:
+                              'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                           userAgentPackageName: 'com.example.app',
                         ),
                         PolylineLayer(
@@ -211,8 +232,7 @@ class _MapPageState extends State<MapPage> {
                             ),
                           ],
                         ),
-                        MarkerLayer(
-                            markers: markers)
+                        MarkerLayer(markers: markers)
                       ],
                     ),
                   ),

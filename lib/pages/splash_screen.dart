@@ -16,6 +16,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     startAnimation(context);
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,15 +29,16 @@ class _SplashScreenState extends State<SplashScreen> {
               child: Column(
                 children: [
                   // Utilisez un Container avec bordure arrondie pour l'image
-                  Container(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(100),
-                        child: Image.asset(
-                          'lib/assets/eco.jpg',
-                          width: 200,
-                        ),
-                      )),
-                  const SizedBox(height: 15,),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(100),
+                    child: Image.asset(
+                      'lib/assets/eco.jpg',
+                      width: 200,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 15,
+                  ),
                 ],
               ),
             ),
@@ -49,8 +51,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
 Future startAnimation(BuildContext context) async {
   await Future.delayed(const Duration(milliseconds: 5000));
+  if (!context.mounted) return;
   // Navigation to sign up
-  Navigator.pushReplacement(context,
-      MaterialPageRoute(
-          builder: (context) => const LoginPage()));
+  Navigator.pushReplacement(
+      context, MaterialPageRoute(builder: (context) => const LoginPage()));
 }

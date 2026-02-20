@@ -1,16 +1,10 @@
 import 'package:application/pages/inscription.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/get_state_manager.dart';
 
 import '../auth/controller/login_controller.dart';
 
-
-
 class LoginPage extends StatefulWidget {
-
   const LoginPage({super.key});
 
   @override
@@ -23,7 +17,6 @@ class _LoginPageState extends State<LoginPage> {
   //we have to create global key for our form
   final formKey = GlobalKey<FormState>();
 
-
   // sign user in methode
 
   @override
@@ -32,7 +25,7 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(10),
-        child : AppBar(
+        child: AppBar(
           backgroundColor: const Color(0xFF81C784),
         ),
       ),
@@ -40,7 +33,7 @@ class _LoginPageState extends State<LoginPage> {
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(10.0),
-            child : Form(
+            child: Form(
               key: formKey,
               child: Column(
                 children: [
@@ -49,7 +42,8 @@ class _LoginPageState extends State<LoginPage> {
                     "lib/assets/login.png",
                     width: 200,
                   ),
-                  const SizedBox(height: 15,
+                  const SizedBox(
+                    height: 15,
                   ),
 
                   //text
@@ -62,7 +56,6 @@ class _LoginPageState extends State<LoginPage> {
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
                           )),
-
                     ],
                   ),
 
@@ -70,7 +63,7 @@ class _LoginPageState extends State<LoginPage> {
                   Container(
                     margin: const EdgeInsets.all(8),
                     padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
                       color: Colors.grey.shade100,
@@ -78,7 +71,7 @@ class _LoginPageState extends State<LoginPage> {
                     child: TextFormField(
                       controller: controller.email,
                       validator: (value) {
-                        if(value!.isEmpty){
+                        if (value!.isEmpty) {
                           return "Entrez l'address mail";
                         }
                         return null;
@@ -95,9 +88,10 @@ class _LoginPageState extends State<LoginPage> {
 
                   // Password field
                   Obx(
-                        () => Container(
+                    () => Container(
                       margin: const EdgeInsets.all(8),
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 8),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
                         color: Colors.grey.shade100,
@@ -117,10 +111,13 @@ class _LoginPageState extends State<LoginPage> {
                           border: InputBorder.none,
                           hintText: "Mot de passe",
                           suffixIcon: Obx(
-                                () => IconButton(
-                              onPressed: () => controller.hidePassword.value = !controller.hidePassword.value,
+                            () => IconButton(
+                              onPressed: () => controller.hidePassword.value =
+                                  !controller.hidePassword.value,
                               icon: Icon(
-                                controller.hidePassword.value ? Icons.visibility_off : Icons.visibility,
+                                controller.hidePassword.value
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
                               ),
                             ),
                           ),
@@ -129,20 +126,26 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                   ),
 
-                  const SizedBox(height: 10,),
+                  const SizedBox(
+                    height: 10,
+                  ),
                   //Login botton
                   Container(
                     height: 55,
                     width: MediaQuery.of(context).size.width * .9,
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        color: const Color(0xFF81C784),),
-                    child: TextButton(onPressed: () {
-                      if (formKey.currentState!.validate()){
-                        //login methode will be here
-                        LoginController.instance.logUserin(controller.email.text.trim(), controller.password.text.trim());
-                      }
-                    },
+                      borderRadius: BorderRadius.circular(8),
+                      color: const Color(0xFF81C784),
+                    ),
+                    child: TextButton(
+                        onPressed: () {
+                          if (formKey.currentState!.validate()) {
+                            //login methode will be here
+                            LoginController.instance.logUserin(
+                                controller.email.text.trim(),
+                                controller.password.text.trim());
+                          }
+                        },
                         child: const Text(
                           "CONNEXION",
                           style: TextStyle(color: Colors.white),
@@ -154,19 +157,23 @@ class _LoginPageState extends State<LoginPage> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       const Text("Pas de compte ?"),
-                      TextButton(onPressed: () {
-                        // Navigation to sign up
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => const Inscription()));
-                      },
+                      TextButton(
+                          onPressed: () {
+                            // Navigation to sign up
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => const Inscription()));
+                          },
                           child: const Text("Inscription",
-                              style: TextStyle(color: Color(0xFF81C784),)))
+                              style: TextStyle(
+                                color: Color(0xFF81C784),
+                              )))
                     ],
                   ),
-                  const SizedBox(height: 15,),
-
+                  const SizedBox(
+                    height: 15,
+                  ),
                 ],
               ),
             ),

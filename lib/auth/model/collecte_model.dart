@@ -1,5 +1,3 @@
-
-import 'package:application/auth/model/collecte_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class CollectModel {
@@ -31,14 +29,14 @@ class CollectModel {
     required this.paper,
   });
 
-  toJson(){
+  toJson() {
     return {
       "Date": date,
       "Heure": time,
       "Email": emails,
       "Address": address,
       "Numero de Telephone": phone,
-      "Plastique" : plastic,
+      "Plastique": plastic,
       "Verre": glass,
       "Metal": metal,
       "Organique": organic,
@@ -48,21 +46,32 @@ class CollectModel {
   }
 
   /// Map user fetched from firebase to CollectModel
-  factory CollectModel.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> document) {
+  factory CollectModel.fromSnapshot(
+      DocumentSnapshot<Map<String, dynamic>> document) {
     final data = document.data()!;
     return CollectModel(
-        id: document.id,
-        date: data["Date"],
-        time: data["Heure"],
-        address: data["Address"],
-        phone: data["Numero de Telephone"],
-        plastic: (data["Plastique"] is int) ? (data["Plastique"] as int).toDouble() : data["Plastique"],
-        glass: (data["Verre"] is int) ? (data["Verre"] as int).toDouble() : data["Verre"],
-        metal: (data["Metal"] is int) ? (data["Metal"] as int).toDouble() : data["Metal"],
-        organic: (data["Organique"] is int) ? (data["Organique"] as int).toDouble() : data["Organique"],
-        paper: (data["Papier"] is int) ? (data["Papier"] as int).toDouble() : data["Papier"],
-        isAccepted: data["Validation"] ?? false,
-        emails: data["Email"],
+      id: document.id,
+      date: data["Date"],
+      time: data["Heure"],
+      address: data["Address"],
+      phone: data["Numero de Telephone"],
+      plastic: (data["Plastique"] is int)
+          ? (data["Plastique"] as int).toDouble()
+          : data["Plastique"],
+      glass: (data["Verre"] is int)
+          ? (data["Verre"] as int).toDouble()
+          : data["Verre"],
+      metal: (data["Metal"] is int)
+          ? (data["Metal"] as int).toDouble()
+          : data["Metal"],
+      organic: (data["Organique"] is int)
+          ? (data["Organique"] as int).toDouble()
+          : data["Organique"],
+      paper: (data["Papier"] is int)
+          ? (data["Papier"] as int).toDouble()
+          : data["Papier"],
+      isAccepted: data["Validation"] ?? false,
+      emails: data["Email"],
     );
   }
 }

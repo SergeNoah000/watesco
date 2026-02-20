@@ -2,12 +2,11 @@ import 'package:application/auth/controller/collecte_controller.dart';
 import 'package:application/auth/controller/login_controller.dart';
 import 'package:application/auth/controller/signup_controller.dart';
 import 'package:application/pages/admin/dashboard_admin.dart';
-import 'package:application/pages/collector_interfaces/Bar.dart';
+import 'package:application/pages/collector_interfaces/bar.dart';
 import 'package:application/pages/splash_screen.dart';
 import 'package:application/pages/tranformer_interface/nav_bar.dart';
 import 'package:application/repository/user_repository/user_repository.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:application/pages/dashboard.dart';
 import 'package:application/pages/inscription.dart';
 import 'package:application/pages/login_page.dart';
 import 'package:application/pages/navigation_bar.dart';
@@ -29,22 +28,24 @@ class AuthentificationRepository extends GetxController {
     ever(firebaseUser, _setInitialScreen);
   }
 
-   Future<void> _setInitialScreen(User? user) async {
-     if (user == null) {
-       Get.offAll(() => const SplashScreen());
-     } else {
-       final userDetails = await _userRepo.getUserDetails(user.email!);
-       if (userDetails != null) {
-         _openPageBasedOnSector(userDetails.sector ?? '');
-       } else {
-         Get.offAll(() => const Inscription());
-       }
-     }
+  Future<void> _setInitialScreen(User? user) async {
+    if (user == null) {
+      Get.offAll(() => const SplashScreen());
+    } else {
+      final userDetails = await _userRepo.getUserDetails(user.email!);
+      if (userDetails != null) {
+        _openPageBasedOnSector(userDetails.sector ?? '');
+      } else {
+        Get.offAll(() => const Inscription());
+      }
+    }
   }
 
-  Future<void> createUserWithEmailAndPassword(String email, String password) async {
+  Future<void> createUserWithEmailAndPassword(
+      String email, String password) async {
     try {
-      await _auth.createUserWithEmailAndPassword(email: email, password: password);
+      await _auth.createUserWithEmailAndPassword(
+          email: email, password: password);
       final userDetails = await _userRepo.getUserDetails(email);
       if (userDetails != null) {
         _openPageBasedOnSector(userDetails.sector ?? '');
@@ -53,17 +54,14 @@ class AuthentificationRepository extends GetxController {
       }
       Get.snackbar("Success", "Votre compte à été créé.",
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.green.withOpacity(0.1),
+          backgroundColor: Colors.green.withValues(alpha: 0.1),
           colorText: Colors.green);
-    } on FirebaseAuthException catch (e) {
+    } on FirebaseAuthException catch (_) {
       Get.snackbar("Erreur", "Compte déjà existant",
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.redAccent.withOpacity(0.1),
+          backgroundColor: Colors.redAccent.withValues(alpha: 0.1),
           colorText: Colors.red);
-      print('Inscription échouée');
-    } catch (_) {
-      print('Exception inconnue lors de l\'inscription');
-    }
+    } catch (_) {}
   }
 
   Future<void> loginWithEmailAndPassword(String email, String password) async {
@@ -80,20 +78,18 @@ class AuthentificationRepository extends GetxController {
       }
       Get.snackbar("Success", "Connexion réussie",
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.green.withOpacity(0.1),
+          backgroundColor: Colors.green.withValues(alpha: 0.1),
           colorText: Colors.green);
-    } on FirebaseAuthException catch (e) {
+    } on FirebaseAuthException catch (_) {
       Get.snackbar("Erreur", "Connexion échouée",
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.redAccent.withOpacity(0.1),
+          backgroundColor: Colors.redAccent.withValues(alpha: 0.1),
           colorText: Colors.red);
-      print('Connexion échouée');
     } catch (error) {
       Get.snackbar("Erreur", "Une erreur inattendue s'est produite",
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.redAccent.withOpacity(0.1),
+          backgroundColor: Colors.redAccent.withValues(alpha: 0.1),
           colorText: Colors.red);
-      print('Erreur inattendue: $error');
     }
   }
 
