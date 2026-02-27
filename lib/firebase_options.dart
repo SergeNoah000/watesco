@@ -41,46 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAw90TACR829X_MS58lyCbP26fFvgZhLhU',
-    appId: '1:612116860790:web:3c8f0d8e9012a3c558f457',
-    messagingSenderId: '612116860790',
-    projectId: 'projet-87075',
-    authDomain: 'projet-87075.firebaseapp.com',
-    storageBucket: 'projet-87075.appspot.com',
+    apiKey: 'AIzaSyDdPrC1WT9qoLOhlgK9n2x8XYP9FEvTlQU',
+    appId: '1:884663193091:web:e89e991c059b94fecfc836',
+    messagingSenderId: '884663193091',
+    projectId: 'wasteco-20f0b',
+    authDomain: 'wasteco-20f0b.firebaseapp.com',
+    storageBucket: 'wasteco-20f0b.firebasestorage.app',
+    measurementId: 'G-66QY4RVCB1',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBt1-lihHVCU89y82i1UBrpqAao25bw5a8',
-    appId: '1:612116860790:android:af4ec6d40b6c673a58f457',
-    messagingSenderId: '612116860790',
-    projectId: 'projet-87075',
-    storageBucket: 'projet-87075.appspot.com',
+    apiKey: 'AIzaSyCanzLmevdKCk0Aq-y6bC4NOmIYIHim7rM',
+    appId: '1:884663193091:android:963c762670814fa6cfc836',
+    messagingSenderId: '884663193091',
+    projectId: 'wasteco-20f0b',
+    storageBucket: 'wasteco-20f0b.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBegJ29v41x-fdOUsZZGY-HLUW_duCb8tA',
-    appId: '1:612116860790:ios:c5f388c918eea37658f457',
-    messagingSenderId: '612116860790',
-    projectId: 'projet-87075',
-    storageBucket: 'projet-87075.appspot.com',
+    apiKey: 'AIzaSyAk1CTAN7tx6TZniUrKxTBQ81ZRWDHsbaY',
+    appId: '1:884663193091:ios:d6d51971451a48d7cfc836',
+    messagingSenderId: '884663193091',
+    projectId: 'wasteco-20f0b',
+    storageBucket: 'wasteco-20f0b.firebasestorage.app',
     iosBundleId: 'com.gestion.application',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBegJ29v41x-fdOUsZZGY-HLUW_duCb8tA',
-    appId: '1:612116860790:ios:c5f388c918eea37658f457',
-    messagingSenderId: '612116860790',
-    projectId: 'projet-87075',
-    storageBucket: 'projet-87075.appspot.com',
+    apiKey: 'AIzaSyAk1CTAN7tx6TZniUrKxTBQ81ZRWDHsbaY',
+    appId: '1:884663193091:ios:d6d51971451a48d7cfc836',
+    messagingSenderId: '884663193091',
+    projectId: 'wasteco-20f0b',
+    storageBucket: 'wasteco-20f0b.firebasestorage.app',
     iosBundleId: 'com.gestion.application',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAw90TACR829X_MS58lyCbP26fFvgZhLhU',
-    appId: '1:612116860790:web:18b0e7afce0f9d1e58f457',
-    messagingSenderId: '612116860790',
-    projectId: 'projet-87075',
-    authDomain: 'projet-87075.firebaseapp.com',
-    storageBucket: 'projet-87075.appspot.com',
+    apiKey: 'AIzaSyDdPrC1WT9qoLOhlgK9n2x8XYP9FEvTlQU',
+    appId: '1:884663193091:web:34dc59938d07fe02cfc836',
+    messagingSenderId: '884663193091',
+    projectId: 'wasteco-20f0b',
+    authDomain: 'wasteco-20f0b.firebaseapp.com',
+    storageBucket: 'wasteco-20f0b.firebasestorage.app',
+    measurementId: 'G-81TE4XL2YG',
   );
+
 }
